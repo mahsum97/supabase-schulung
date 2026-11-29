@@ -1,4 +1,4 @@
-import { getImageUrl } from '../exercises/5-storage'
+import { getImageUrl } from '../exercises/bonus-storage'
 import ColorPicker from './ColorPicker'
 
 // Die Knöpfe gibt es absichtlich bei ALLEN Notizen, auch bei fremden.
@@ -28,8 +28,8 @@ function NoteImage({ path }) {
   try {
     url = getImageUrl(path)
   } catch {
-    // Aufgabe 5b ist noch offen.
+    // Aufgabe B2 ist noch offen.
   }
-  if (!url) return <p className="note-hint">Diese Notiz hat ein Bild. Es erscheint nach Aufgabe 5b.</p>
+  if (!url) return <p className="note-hint">Diese Notiz hat ein Bild. Es erscheint nach Aufgabe B2.</p>
   return <img src={url} alt="Angehängtes Bild" loading="lazy" />
 }

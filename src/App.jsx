@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { changeColor, createNote, deleteNote, loadNotes } from './exercises/1-database'
 import { signIn, signOut, signUp } from './exercises/2-auth'
 import { subscribeToNotes } from './exercises/4-realtime'
-import { removeImage, uploadImage } from './exercises/5-storage'
-import { callBot } from './exercises/6-edge-function'
+import { callBot } from './exercises/5-call-bot'
+import { sendToBot } from './exercises/6-bot-request'
+import { removeImage, uploadImage } from './exercises/bonus-storage'
 import { applyChange } from './lib/applyChange'
 import { trackPresence } from './lib/presence'
 import { configProblem } from './lib/supabase'
@@ -117,6 +118,13 @@ function Board() {
     setBotBusy(false)
   }
 
+  // Die Function prüft den Text selbst, deshalb schicken wir ihn unverändert.
+  async function handleSendToBot(content) {
+    const result = await run('FUNCTION bot-auftrag', () => sendToBot(content))
+    if (result.ok) await refresh()
+    return result.ok
+  }
+
   async function handleSignUp(values) {
     const result = await run('SIGN UP', () => signUp(values))
     if (result.ok && !result.data?.session) {
@@ -129,12 +137,12 @@ function Board() {
       <Header user={user} name={name} live={live} online={online} />
       <main className="layout">
         <section className="board" aria-label="Pinnwand">
-          <Composer canUpload={Boolean(userId)} onCreate={handleCreate} />
+          <Composer canUpload={Boolean(userId)} onCreate={handleCreate} onSendToBot={handleSendToBot} />
           <div className="board-head">
             <h2>Notizen</h2>
             <div className="board-actions">
               <button type="button" className="quiet" disabled={botBusy} onClick={handleBot}>
-                Bot rufen (Modul 6)
+                Bot rufen (Modul 5)
               </button>
               <button type="button" className="quiet" onClick={refresh}>
                 Neu laden

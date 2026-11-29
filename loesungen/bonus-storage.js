@@ -1,6 +1,6 @@
 import { supabase } from '../lib/supabase'
 
-// MODUL 5: Dateien (Lösung)
+// BONUS: Dateien (Lösung)
 const BUCKET = 'note-images'
 
 export async function uploadImage(file, userId) {

@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import ColorPicker from './ColorPicker'
 
-export default function Composer({ canUpload, onCreate }) {
+export default function Composer({ canUpload, onCreate, onSendToBot }) {
   const [content, setContent] = useState('')
   const [color, setColor] = useState('yellow')
   const [busy, setBusy] = useState(false)
   const fileInput = useRef(null)
+  const disabled = busy || !content.trim()
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -15,6 +16,13 @@ export default function Composer({ canUpload, onCreate }) {
     if (!created) return
     setContent('')
     if (fileInput.current) fileInput.current.value = ''
+  }
+
+  async function handleBot() {
+    setBusy(true)
+    const sent = await onSendToBot(content)
+    setBusy(false)
+    if (sent) setContent('')
   }
 
   return (
@@ -33,15 +41,20 @@ export default function Composer({ canUpload, onCreate }) {
         <ColorPicker value={color} onChange={setColor} />
         {canUpload ? (
           <label className="file">
-            Bild (Modul 5, höchstens 2 MB)
+            Bild (Bonus, höchstens 2 MB)
             <input ref={fileInput} type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
           </label>
         ) : (
           <p className="muted">Bilder sind erst nach der Anmeldung möglich.</p>
         )}
-        <button type="submit" className="primary" disabled={busy || !content.trim()}>
-          Anpinnen
-        </button>
+        <div className="composer-actions">
+          <button type="button" disabled={disabled} onClick={handleBot}>
+            Über den Bot (Modul 6)
+          </button>
+          <button type="submit" className="primary" disabled={disabled}>
+            Anpinnen
+          </button>
+        </div>
       </div>
     </form>
   )

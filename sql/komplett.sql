@@ -2,6 +2,7 @@
 -- Für das Team-Projekt der Schulungsleitung oder für Nachzügler.
 -- Nur in einem frischen Projekt ausführen (sonst vorher zuruecksetzen.sql).
 -- Falls der Editor wegen fehlendem RLS warnt: OHNE automatischen Zusatz ausführen. RLS wird unten eingeschaltet.
+-- Die Edge Functions, das Secret und den Webhook legt ihr im Dashboard an (siehe anleitung/module.md).
 
 -- MODUL 1: Tabelle für die Pinnwand
 -- Komplett in den SQL-Editor kopieren und ausführen.
@@ -70,7 +71,13 @@ using ((select auth.uid()) = user_id);
 
 alter publication supabase_realtime add table public.notes;
 
--- MODUL 5: Ablage für Bilder
+-- MODUL 5: Der Server darf Notizen anlegen
+-- Der Secret Key arbeitet mit der Rolle service_role. Sie umgeht RLS, braucht aber trotzdem einen GRANT.
+-- Wir erlauben nur das Anlegen, denn mehr brauchen unsere Functions nicht.
+
+grant insert on public.notes to service_role;
+
+-- BONUS: Ablage für Bilder
 -- Der Bucket ist öffentlich: Wer den Link kennt, sieht das Bild.
 -- Deshalb bitte keine internen Bilder hochladen.
 
@@ -106,10 +113,3 @@ using (
   bucket_id = 'note-images'
   and (storage.foldername(name))[1] = (select auth.uid())::text
 );
-
-
--- MODUL 6: Der Server darf Notizen anlegen
--- Der Secret Key arbeitet mit der Rolle service_role. Sie umgeht RLS, braucht aber trotzdem einen GRANT.
--- Wir erlauben nur das Anlegen, denn mehr braucht der Bot nicht.
-
-grant insert on public.notes to service_role;

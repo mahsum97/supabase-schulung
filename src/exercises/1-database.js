@@ -18,15 +18,12 @@ export async function createNote(note) {
   todo('1b')
 }
 
-// 1c) Die Farbe einer Notiz ändern und die geänderte Zeile zurückgeben.
-//     Bausteine: .from('notes') .update({ color }) .eq('id', id) .select()
-//     Achtung: Ohne .eq(...) ist nicht festgelegt, welche Zeile gemeint ist.
+// Schon fertig: Ändern und Löschen funktionieren genauso.
+// Wichtig ist .eq('id', id), denn es legt fest, welche Zeile gemeint ist.
 export async function changeColor(id, color) {
-  todo('1c')
+  return supabase.from('notes').update({ color }).eq('id', id).select()
 }
 
-// 1d) Eine Notiz löschen und die gelöschte Zeile zurückgeben.
-//     Bausteine: .from('notes') .delete() .eq('id', id) .select()
 export async function deleteNote(id) {
-  todo('1d')
+  return supabase.from('notes').delete().eq('id', id).select()
 }

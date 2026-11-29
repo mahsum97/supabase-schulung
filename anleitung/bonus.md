@@ -55,26 +55,39 @@ Die Anzahl steht dann in `note.likes[0].count`. Baut in `src/components/NoteCard
 
 Realtime schickt nur die Notiz selbst ohne Likes. Greift deshalb mit `note.likes?.[0]?.count ?? 0` auf die Anzahl zu. Nach „Neu laden“ stimmt sie wieder.
 
-## 4. Private Bilder (15 Minuten)
+## 4. Bilder hochladen mit Storage (20 Minuten)
 
-Stellt den Bucket `note-images` im Dashboard auf **privat**. Die Bilder werden nicht mehr angezeigt. Seht euch in der Doku [`createSignedUrl`](https://supabase.com/docs/reference/javascript/file-buckets-createsignedurl) an:
+Modul 3 muss fertig sein.
+
+1. Führt [`sql/bonus_storage.sql`](../sql/bonus_storage.sql) aus. Das legt den Bucket `note-images` mit drei Regeln an. Habt ihr `komplett.sql` ausgeführt, gibt es ihn schon.
+2. Löst die Aufgaben **B1** und **B2** in [`src/exercises/bonus-storage.js`](../src/exercises/bonus-storage.js). Die Lösung bekommt ihr mit `npm run loesung -- bonus`.
+3. Hängt ein harmloses Testbild an eine Notiz (höchstens 2 MB, keine internen Bilder). Sucht es danach im Dashboard unter **Storage**. Es liegt in einem Ordner mit eurer Nutzer-ID.
+4. **Experiment:** Ändert den Pfad in B1 kurz zu `` `fremder-ordner/${crypto.randomUUID()}` ``. Die Regel verhindert den Upload. Macht die Änderung danach rückgängig.
+
+> **Achtung:** Der Bucket ist öffentlich. Wer den Link hat, sieht das Bild.
+
+## 5. Private Bilder (15 Minuten)
+
+Aufgabe 4 muss fertig sein. Stellt den Bucket `note-images` im Dashboard auf **privat**. Die Bilder werden nicht mehr angezeigt. Seht euch in der Doku [`createSignedUrl`](https://supabase.com/docs/reference/javascript/file-buckets-createsignedurl) an:
 
 - Wie lange soll ein Link gültig sein?
 - Unsere Leseregel gilt nur für den eigenen Ordner. Wie müsste sie aussehen, damit alle Angemeldeten die Bilder sehen?
 - `createSignedUrl` ist asynchron. Was müsst ihr in `NoteImage` ändern?
 
-## 5. Der Bot begrüßt euch (10 Minuten)
+## 6. Der Bot begrüßt euch (10 Minuten)
 
-Modul 6 muss fertig sein. Der Bot soll euren Anzeigenamen nennen. Er steht in `ctx.userClaims?.userMetadata?.display_name`.
+Modul 5 muss fertig sein. Der Bot soll euren Anzeigenamen nennen. Er steht in `ctx.userClaims?.userMetadata?.display_name`.
 
 - Den Anzeigenamen kann jeder selbst ändern. Warum ist das für eine Begrüßung in Ordnung, für Rechte aber nicht?
 - Die Notiz darf höchstens 280 Zeichen lang sein. Was macht ihr bei einem sehr langen Namen?
 
-Veröffentlicht die Function danach noch einmal im Dashboard.
+Veröffentlicht `pinnwand-bot` danach noch einmal im Dashboard.
 
 ## Zum Weiterlesen
 
 - [Edge Functions](https://supabase.com/docs/guides/functions): mehr zu eigenem Servercode, zum Beispiel für Zahlungen oder Webhooks
+- [Database Webhooks](https://supabase.com/docs/guides/database/webhooks): auch als Migration, mit Schlüsseln aus dem Vault
+- [Functions nach Zeitplan starten](https://supabase.com/docs/guides/functions/schedule-functions)
 - [Lokale Entwicklung und Migrationen](https://supabase.com/docs/guides/local-development): Änderungen an der Datenbank mit Git verwalten
 - [TypeScript-Typen erzeugen](https://supabase.com/docs/guides/api/rest/generating-types)
 - [Checkliste für den echten Betrieb](https://supabase.com/docs/guides/deployment/going-into-prod)

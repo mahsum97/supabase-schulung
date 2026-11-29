@@ -8,7 +8,7 @@ Ersetzt die Angaben in eckigen Klammern.
 
 Hallo zusammen,
 
-am **[Datum] von [Uhrzeit] bis [Uhrzeit]** lernen wir in **[Raum/Link]** Supabase kennen. Wir bauen zusammen eine kleine Live-Pinnwand mit React, und alle machen am eigenen Rechner mit. Vorkenntnisse in Supabase braucht ihr nicht. Etwas JavaScript hilft.
+am **[Datum] von [Uhrzeit] bis [Uhrzeit]** lernen wir in **[Raum/Link]** Supabase kennen. Wir bauen zusammen eine kleine Live-Pinnwand mit React, und alle machen am eigenen Rechner mit. **Der Schwerpunkt liegt auf Edge Functions**, also eigenem Servercode bei Supabase. Vorkenntnisse in Supabase braucht ihr nicht. Etwas JavaScript hilft.
 
 Bitte bereitet vorher Folgendes vor (etwa 15 Minuten):
 

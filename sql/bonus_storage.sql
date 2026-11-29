@@ -1,4 +1,4 @@
--- MODUL 5: Ablage für Bilder
+-- BONUS: Ablage für Bilder
 -- Der Bucket ist öffentlich: Wer den Link kennt, sieht das Bild.
 -- Deshalb bitte keine internen Bilder hochladen.
 

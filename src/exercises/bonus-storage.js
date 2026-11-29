@@ -1,22 +1,22 @@
 import { supabase } from '../lib/supabase'
 import { todo } from '../lib/todo'
 
-// MODUL 5: Dateien
+// BONUS: Dateien
 const BUCKET = 'note-images'
 
-// 5a) Ein Bild hochladen. Jeder Nutzer hat einen eigenen Ordner, benannt nach seiner ID.
-//     Genau das prüft die Regel im Bucket (siehe sql/5_storage.sql).
+// B1) Ein Bild hochladen. Jeder Nutzer hat einen eigenen Ordner, benannt nach seiner ID.
+//     Genau das prüft die Regel im Bucket (siehe sql/bonus_storage.sql).
 //
 //     const path = `${userId}/${crypto.randomUUID()}`
 //     return supabase.storage.from(BUCKET).upload(path, file)
 export async function uploadImage(file, userId) {
-  todo('5a')
+  todo('B1')
 }
 
-// 5b) Die öffentliche Adresse eines Bildes zurückgeben (nur den Text, kein Objekt).
+// B2) Die öffentliche Adresse eines Bildes zurückgeben (nur den Text, kein Objekt).
 //     Baustein: supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl
 export function getImageUrl(path) {
-  todo('5b')
+  todo('B2')
 }
 
 // Schon fertig: räumt das Bild auf, wenn seine Notiz gelöscht wurde.
