@@ -17,7 +17,7 @@ Bitte bereitet vorher Folgendes vor (etwa 15 Minuten):
 3. Einen **Code-Editor** bereithalten, zum Beispiel VS Code.
 4. Ein kostenloses **Supabase-Konto** anlegen: https://supabase.com/dashboard
    Wenn ihr schon eins habt: Im Gratis-Tarif sind höchstens 2 Projekte gleichzeitig aktiv. Haltet bitte einen Platz frei.
-5. Prüfen, ob ihr das Repo öffnen könnt: [Repo-Adresse]
+5. Prüfen, ob ihr das Repo öffnen könnt: https://github.com/mahsum97/supabase-schulung
 
 Das Projekt bei Supabase legen wir gemeinsam in der Schulung an. Bringt bitte euren **Laptop mit Netzteil** mit. Wir arbeiten nur mit Testdaten, also bitte keine Firmen- oder Kundendaten verwenden.
 

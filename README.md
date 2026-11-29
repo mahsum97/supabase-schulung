@@ -22,7 +22,7 @@ In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Ob
 ## Schnellstart
 
 ```bash
-git clone REPO-ADRESSE supabase-schulung
+git clone https://github.com/mahsum97/supabase-schulung.git
 cd supabase-schulung
 npm install
 npm run check

@@ -30,8 +30,7 @@ Für 3 bis 4 Personen. Geplant sind **3:40 Stunden mit zwei Pausen**. Dazu komme
 
 ### Etwa eine Woche vorher
 
-- [ ] Repo auf GitHub stellen. Bei einem privaten Repo alle einladen.
-- [ ] In `README.md` und `anleitung/module.md` `REPO-ADRESSE` durch die echte Adresse ersetzen, auf Folie 8 auch `[Repo-Adresse]`.
+- [x] Das Repo ist öffentlich: https://github.com/mahsum97/supabase-schulung. Die Adresse steht schon in allen Unterlagen und auf Folie 8.
 - [ ] Die [Einladung](einladung.md) verschicken.
 - [ ] Mit der IT klären, ob das **Firmennetz** GitHub, npm und `*.supabase.co` erlaubt, auch **WebSockets**.
 - [ ] Die Schulung einmal ganz durchspielen, am besten im Schulungsraum und im Firmennetz.

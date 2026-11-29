@@ -21,7 +21,7 @@ Im Dashboard können einzelne Menüpunkte inzwischen etwas anders heißen.
 3. Während das Projekt entsteht (meist wenige Minuten), richtet ihr das Repo ein:
 
    ```bash
-   git clone REPO-ADRESSE supabase-schulung
+   git clone https://github.com/mahsum97/supabase-schulung.git
    cd supabase-schulung
    npm install
    npm run check
