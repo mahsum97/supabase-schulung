@@ -21,7 +21,7 @@ export function useLog() {
           return { ok: false }
         }
         if (result.error) {
-          log('error', label, describeError(result.error))
+          log('error', label, await describeError(result.error))
           return { ok: false, error: result.error }
         }
         const { kind, detail } = describeSuccess(label, result.data)
@@ -38,7 +38,13 @@ export function useLog() {
   return { entries, log, run }
 }
 
-function describeError(error) {
+async function describeError(error) {
+  // Bei Edge Functions steckt die eigentliche Meldung in der Antwort des Servers.
+  if (error.context instanceof Response) {
+    const body = await error.context.json().catch(() => null)
+    const message = body?.message ?? body?.msg ?? error.message
+    return [error.context.status, body?.code, message].filter(Boolean).join(' · ')
+  }
   return [error.code, error.message, error.hint].filter(Boolean).join(' · ')
 }
 

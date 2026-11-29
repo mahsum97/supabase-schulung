@@ -1,6 +1,6 @@
 # Leitfaden für die Schulungsleitung
 
-Für 3 bis 4 Personen. Geplant sind **3:40 Stunden mit zwei Pausen**. Dazu kommen **20 Minuten Puffer**, plant also 4 Stunden ein.
+Für 3 bis 4 Personen. Geplant sind **4 Stunden mit zwei Pausen, ohne Puffer**. Kürzt bei Zeitnot wie unten beschrieben. Die Zeiten sind geschätzt.
 
 ## Zeitplan
 
@@ -16,15 +16,17 @@ Für 3 bis 4 Personen. Geplant sind **3:40 Stunden mit zwei Pausen**. Dazu komme
 | 2:30 | 10 min | Pause | |
 | 2:40 | 15 min | Modul 4: Realtime | Selbst |
 | 2:55 | 20 min | Modul 5: Dateien | Selbst |
-| 3:15 | 10 min | Finale: gemeinsame Pinnwand | Alle zusammen |
-| 3:25 | 15 min | Einordnung, Fragen, Feedback | Gespräch |
-| 3:40 | 20 min | Puffer oder Bonusaufgaben | |
+| 3:15 | 20 min | Modul 6: Edge Function | Veröffentlichen gemeinsam, Rest selbst |
+| 3:35 | 10 min | Finale: gemeinsame Pinnwand | Alle zusammen |
+| 3:45 | 15 min | Einordnung, Fragen, Feedback | Gespräch |
+| 4:00 | | Ende. Die Bonusaufgaben sind für danach. | |
 
 ### Wenn die Zeit knapp wird
 
-1. **Modul 5 nur zeigen:** spart etwa 10 Minuten. Alle holen den Code mit `npm run loesung -- 5`.
-2. **Modul 2 abkürzen:** Nur 2a selbst schreiben, dann `npm run loesung -- 2`. Spart etwa 5 Minuten.
-3. **Modul 3 und das Finale nicht kürzen.** Modul 3 ist der wichtigste Teil, und das Finale bleibt am besten in Erinnerung.
+1. **Modul 6 nur zeigen:** spart etwa 10 Minuten. Ihr zeigt die fertige Function in `pinnwand-team`. Alle holen den App-Code mit `npm run loesung -- 6` und rufen den Bot im Finale.
+2. **Modul 5 nur zeigen:** spart etwa 10 Minuten. Alle holen den Code mit `npm run loesung -- 5`.
+3. **Modul 2 abkürzen:** Nur 2a selbst schreiben, dann `npm run loesung -- 2`. Spart etwa 5 Minuten.
+4. **Modul 3 und das Finale nicht kürzen.** Modul 3 ist der wichtigste Teil, und das Finale bleibt am besten in Erinnerung.
 
 ## Vorbereitung
 
@@ -32,7 +34,7 @@ Für 3 bis 4 Personen. Geplant sind **3:40 Stunden mit zwei Pausen**. Dazu komme
 
 - [x] Das Repo ist öffentlich: https://github.com/mahsum97/supabase-schulung. Die Adresse steht schon in allen Unterlagen und auf Folie 8.
 - [ ] Die [Einladung](einladung.md) verschicken.
-- [ ] Mit der IT klären, ob das **Firmennetz** GitHub, npm und `*.supabase.co` erlaubt, auch **WebSockets**.
+- [ ] Mit der IT klären, ob das **Firmennetz** GitHub, npm, `supabase.com` und `*.supabase.co` erlaubt, auch **WebSockets**.
 - [ ] Die Schulung einmal ganz durchspielen, am besten im Schulungsraum und im Firmennetz.
 
 ### Ein bis zwei Tage vorher
@@ -61,8 +63,9 @@ So richtet ihr `pinnwand-team` ein:
    npm run team
    ```
 
-5. Mit zwei Browsern testen: registrieren, Notiz anlegen, Live-Anzeige, Bild.
-6. URL und Publishable Key für das Finale bereitlegen. **Niemals** den Secret Key oder das Datenbank-Passwort weitergeben.
+5. Im Dashboard von `pinnwand-team` die Edge Function `pinnwand-bot` veröffentlichen, wie in [Modul 6, Schritte 2 bis 4](../anleitung/module.md#modul-6-servercode-mit-einer-edge-function). Der nötige `GRANT` steht schon in `komplett.sql`.
+6. Mit zwei Browsern testen: registrieren, Notiz anlegen, Live-Anzeige, Bild und Bot. Ohne Anmeldung muss der Bot mit `401` ablehnen.
+7. URL und Publishable Key für das Finale bereitlegen. **Niemals** den Secret Key oder das Datenbank-Passwort weitergeben.
 
 ### Am selben Tag
 
@@ -76,7 +79,7 @@ So richtet ihr `pinnwand-team` ein:
 ### 0:00 Start (10 min)
 
 - Startet in `pinnwand-demo` die fertige App mit `npm run team`. Zeigt sie in zwei Browserfenstern nebeneinander und legt links eine Notiz an. Rechts erscheint sie sofort.
-- **Sagen:** „Genau das habt ihr in gut drei Stunden selbst gebaut. Am Ende schreiben wir alle auf derselben Pinnwand.“
+- **Sagen:** „Genau das habt ihr in gut dreieinhalb Stunden selbst gebaut. Am Ende schreiben wir alle auf derselben Pinnwand.“
 - Danach die Demo-App mit `Strg + C` beenden, damit Port 5173 wieder frei ist.
 - Fragt kurz: Wer kennt React? Wer hat schon mit SQL gearbeitet? So könnt ihr das Tempo anpassen.
 
@@ -123,13 +126,23 @@ So richtet ihr `pinnwand-team` ein:
 - Für Dateien gelten dieselben Regeln wie für Tabellen, nur auf `storage.objects`.
 - Sagt klar: Der Bucket ist **öffentlich**. Bitte nur harmlose Testbilder hochladen.
 
-### 3:15 Finale (10 min)
+### 3:15 Modul 6 (20 min)
+
+- Zeigt zuerst `index.ts`. Die wichtigste Frage: **Wo liegt der Secret Key?** Er steht weder im Repo noch im Browser. Supabase stellt ihn nur der Function bereit.
+- Veröffentlicht die Function gemeinsam. Achtet bei allen auf den Namen **`pinnwand-bot`**.
+- **Aha-Moment:** Der erste Aufruf scheitert absichtlich mit `42501`. Der Secret Key umgeht RLS, braucht aber trotzdem einen `GRANT`. Danach führen alle `6_edge_function.sql` aus. Klappt es bei jemandem sofort, hatte das Projekt den `GRANT` schon automatisch vergeben.
+- Danach melden sich alle ab und rufen den Bot noch einmal. Die Function lehnt mit `401` ab.
+- **Häufige Frage:** „Reicht `verify_jwt` nicht aus?“ Nein. Diese Standardprüfung lässt auch Anfragen durch, die nur den öffentlichen Schlüssel mitschicken. Deshalb prüft unser Code mit `auth: 'user'` selbst.
+- **Häufige Frage:** „Kann man den Bot mit Aufrufen überfluten?“ Ja, wer angemeldet ist, kann das. In echten Projekten begrenzt man die Aufrufe pro Nutzer.
+
+### 3:35 Finale (10 min)
 
 - Teilt URL und Publishable Key von `pinnwand-team`. Alle starten die App mit `npm run team` und registrieren sich.
 - Aufgabe für alle: „Schreibt auf, was euch heute überrascht hat.“ Das ist gleichzeitig euer Feedback.
+- Lasst auch den Bot rufen. Seine Notizen erscheinen bei allen.
 - Danach versucht jeder, eine fremde Notiz zu löschen. Das sollte bei niemandem klappen.
 
-### 3:25 Abschluss (15 min)
+### 3:45 Abschluss (15 min)
 
 - Besprecht die Folien zur Einordnung. Fragt: „Für welches unserer Projekte würde Supabase passen, für welches nicht?“
 - Bevor ihr echte Daten speichert, klärt **Datenschutz, Auftragsverarbeitung, Region, Backups und Kosten** mit den zuständigen Stellen. Die aktuellen Preise stehen auf [supabase.com/pricing](https://supabase.com/pricing).
@@ -149,3 +162,5 @@ So richtet ihr `pinnwand-team` ein:
 | „Confirm email“ ist aus | Einschalten und einen eigenen SMTP-Dienst einrichten |
 | Öffentlicher Bucket | Bei vertraulichen Dateien ein privater Bucket mit signierten Links |
 | Der Anzeigename wird vom Browser mitgeschickt | Eigene Profiltabelle mit Regeln |
+| Die Edge Function wird im Dashboard veröffentlicht, dort gibt es keine Versionen | Mit Git verwalten und über die CLI oder automatisch veröffentlichen |
+| Der Bot hat kein Limit und zeigt Datenbankfehler an | Aufrufe begrenzen, Details nur in die Logs schreiben |

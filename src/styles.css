@@ -101,7 +101,8 @@ label input, label textarea { font-size: 1rem; font-weight: 400; }
 .composer-row .primary { margin-left: auto; }
 .file { font-weight: 400; min-width: 0; }
 .file input { padding: 0.3rem; font-size: 0.875rem; }
-.board-head { display: flex; align-items: center; justify-content: space-between; }
+.board-head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
+.board-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .empty { padding: 2.5rem 1rem; text-align: center; border: 2px dashed #b5beb5; border-radius: 12px; }
 
 .notes {

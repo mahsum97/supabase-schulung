@@ -52,7 +52,19 @@ Führt zuerst `npm run check` aus. Das findet die meisten Fehler.
 | Der Upload wird wegen RLS abgelehnt | Der Pfad muss mit der eigenen Nutzer-ID beginnen: `` `${userId}/…` `` |
 | Die Datei ist zu groß oder hat den falschen Typ | Erlaubt sind PNG, JPEG, WebP und GIF bis 2 MB. |
 
+## Edge Function
+
+| Meldung oder Problem | Lösung |
+| --- | --- |
+| `404 … Requested function was not found` | Die Function ist noch nicht veröffentlicht oder heißt anders. Sie muss genau `pinnwand-bot` heißen. Hat sie einen falschen Namen, legt sie am besten mit dem richtigen Namen neu an. |
+| `Failed to send a request to the Edge Function` | Der Browser hat keine lesbare Antwort bekommen. Prüft Name, Veröffentlichung und Netzwerk. Im Code muss `withSupabase` stehen, denn es kümmert sich auch um CORS. |
+| `500 · 42501 · permission denied` | Der `GRANT` fehlt noch. `sql/6_edge_function.sql` ausführen. |
+| `500 · 23514 …` | Euer Spruch ist leer oder länger als 280 Zeichen. Ändern und die Function neu veröffentlichen. |
+| `401 …` | Ohne Anmeldung ist das richtig. Seid ihr angemeldet, meldet euch einmal ab und wieder an. |
+| Ein anderer Fehler mit `500` oder `503` | Im Dashboard die **Logs** der Function öffnen. Oft fehlt beim Kopieren ein Teil des Codes oder bei einem neuen Spruch ein Komma. |
+| Ein neuer Spruch erscheint nicht | Speichern reicht nicht: Den Code im Dashboard noch einmal veröffentlichen. Außerdem wählt der Bot die Sprüche zufällig aus. |
+
 ## Neu anfangen
 
 - **Code:** `npm run loesung -- alle` setzt alle Lösungen ein. Euer Stand wird vorher gesichert.
-- **Datenbank:** Erst [`sql/zuruecksetzen.sql`](../sql/zuruecksetzen.sql) ausführen, dann [`sql/komplett.sql`](../sql/komplett.sql). Dabei werden **alle Notizen gelöscht**. `komplett.sql` enthält auch die Lösungen und schaltet RLS gleich ein.
+- **Datenbank:** Erst [`sql/zuruecksetzen.sql`](../sql/zuruecksetzen.sql) ausführen, dann [`sql/komplett.sql`](../sql/komplett.sql). Dabei werden **alle Notizen gelöscht**. `komplett.sql` enthält auch die Lösungen und schaltet RLS gleich ein. Die Edge Function bleibt dabei bestehen.

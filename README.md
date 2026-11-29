@@ -10,6 +10,7 @@ In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Ob
 | 3 | Zugriffsregeln (RLS) | `sql/3a…`, `sql/3b…`, `sql/3c_aufgabe.sql` |
 | 4 | Realtime | `sql/4_realtime.sql`, `src/exercises/4-realtime.js` |
 | 5 | Dateien (Storage) | `sql/5_storage.sql`, `src/exercises/5-storage.js` |
+| 6 | Servercode (Edge Function) | Dashboard, `supabase/functions/pinnwand-bot/index.ts`, `src/exercises/6-edge-function.js`, `sql/6_edge_function.sql` |
 | Finale | Alle auf einer Pinnwand | `.env.team.local` |
 
 ## Voraussetzungen

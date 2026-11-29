@@ -63,9 +63,18 @@ Stellt den Bucket `note-images` im Dashboard auf **privat**. Die Bilder werden n
 - Unsere Leseregel gilt nur für den eigenen Ordner. Wie müsste sie aussehen, damit alle Angemeldeten die Bilder sehen?
 - `createSignedUrl` ist asynchron. Was müsst ihr in `NoteImage` ändern?
 
+## 5. Der Bot begrüßt euch (10 Minuten)
+
+Modul 6 muss fertig sein. Der Bot soll euren Anzeigenamen nennen. Er steht in `ctx.userClaims?.userMetadata?.display_name`.
+
+- Den Anzeigenamen kann jeder selbst ändern. Warum ist das für eine Begrüßung in Ordnung, für Rechte aber nicht?
+- Die Notiz darf höchstens 280 Zeichen lang sein. Was macht ihr bei einem sehr langen Namen?
+
+Veröffentlicht die Function danach noch einmal im Dashboard.
+
 ## Zum Weiterlesen
 
-- [Edge Functions](https://supabase.com/docs/guides/functions): eigener Servercode, zum Beispiel für Zahlungen oder Webhooks
+- [Edge Functions](https://supabase.com/docs/guides/functions): mehr zu eigenem Servercode, zum Beispiel für Zahlungen oder Webhooks
 - [Lokale Entwicklung und Migrationen](https://supabase.com/docs/guides/local-development): Änderungen an der Datenbank mit Git verwalten
 - [TypeScript-Typen erzeugen](https://supabase.com/docs/guides/api/rest/generating-types)
 - [Checkliste für den echten Betrieb](https://supabase.com/docs/guides/deployment/going-into-prod)

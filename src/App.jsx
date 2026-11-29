@@ -3,6 +3,7 @@ import { changeColor, createNote, deleteNote, loadNotes } from './exercises/1-da
 import { signIn, signOut, signUp } from './exercises/2-auth'
 import { subscribeToNotes } from './exercises/4-realtime'
 import { removeImage, uploadImage } from './exercises/5-storage'
+import { callBot } from './exercises/6-edge-function'
 import { applyChange } from './lib/applyChange'
 import { trackPresence } from './lib/presence'
 import { configProblem } from './lib/supabase'
@@ -27,6 +28,7 @@ function Board() {
   const [notes, setNotes] = useState([])
   const [live, setLive] = useState('waiting')
   const [online, setOnline] = useState([])
+  const [botBusy, setBotBusy] = useState(false)
 
   const userId = user?.id ?? null
   const name = user ? user.user_metadata?.display_name || 'Unbekannt' : 'Gast'
@@ -107,6 +109,14 @@ function Board() {
     await refresh()
   }
 
+  // Den Knopf gibt es absichtlich auch ohne Anmeldung. Die Edge Function prüft selbst, wer sie aufruft.
+  async function handleBot() {
+    setBotBusy(true)
+    const result = await run('FUNCTION pinnwand-bot', callBot)
+    if (result.ok) await refresh()
+    setBotBusy(false)
+  }
+
   async function handleSignUp(values) {
     const result = await run('SIGN UP', () => signUp(values))
     if (result.ok && !result.data?.session) {
@@ -122,9 +132,14 @@ function Board() {
           <Composer canUpload={Boolean(userId)} onCreate={handleCreate} />
           <div className="board-head">
             <h2>Notizen</h2>
-            <button type="button" className="quiet" onClick={refresh}>
-              Neu laden
-            </button>
+            <div className="board-actions">
+              <button type="button" className="quiet" disabled={botBusy} onClick={handleBot}>
+                Bot rufen (Modul 6)
+              </button>
+              <button type="button" className="quiet" onClick={refresh}>
+                Neu laden
+              </button>
+            </div>
           </div>
           {notes.length === 0 ? (
             <p className="empty">Keine Notizen sichtbar. Der Grund steht im Protokoll.</p>

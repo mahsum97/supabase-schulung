@@ -144,6 +144,30 @@ Beides muss passen. Erst dann klappt ein Zugriff.
 
 ---
 
+## Modul 6: Servercode mit einer Edge Function
+
+**Ziel:** Ein Pinnwand-Bot schreibt Notizen. Sein Code läuft auf dem Server, dort bleibt auch der geheime Schlüssel.
+
+1. Öffnet [`supabase/functions/pinnwand-bot/index.ts`](../supabase/functions/pinnwand-bot/index.ts) und löst Aufgabe **6a**: Ergänzt einen eigenen Spruch. Speichert die Datei.
+2. Klickt im Dashboard auf **Edge Functions → Deploy a new function → Via Editor**.
+3. Gebt der Function **vor dem Veröffentlichen** genau diesen Namen: `pinnwand-bot`
+4. Ersetzt den Beispielcode im Editor komplett durch den Inhalt eurer `index.ts`. Klickt auf **Deploy function** und wartet, bis die Function veröffentlicht ist. Die übrigen Einstellungen bleiben, wie sie sind.
+   > Ihr müsst **keinen Schlüssel** eintragen. Supabase stellt ihn der Function automatisch bereit.
+5. Löst die Aufgabe **6b** in [`src/exercises/6-edge-function.js`](../src/exercises/6-edge-function.js).
+6. Meldet euch in der App an und klickt auf **Bot rufen**. Im Protokoll erscheint `42501 · permission denied`. Überlegt: Warum klappt es trotz Secret Key nicht?
+7. Führt [`sql/6_edge_function.sql`](../sql/6_edge_function.sql) aus und ruft den Bot noch einmal. Jetzt klappt es. Seid ihr in zwei Fenstern angemeldet, erscheint die Notiz in beiden.
+8. Öffnet im Dashboard die Function und dort **Logs**. Dort steht, welche Nutzer-ID den Bot gerufen hat. Das kann einen Moment dauern.
+
+**Experiment:** Meldet euch ab und klickt noch einmal auf **Bot rufen**. Die Function lehnt die Anfrage mit `401` ab.
+
+> **Merken:** Der Secret Key umgeht **RLS**, aber nicht den **`GRANT`**. Weil RLS hier nicht schützt, muss die Function selbst prüfen, wer sie aufruft. Das macht `auth: 'user'`. Die Standardprüfung von Supabase (`verify_jwt`) reicht nicht, denn sie lässt auch Anfragen mit dem öffentlichen Schlüssel durch.
+
+**Gut zu wissen:** Die Notizen vom Bot gehören niemandem. Löschen könnt ihr sie nur im **Table Editor**. Änderungen an der Function im Dashboard landen **nicht automatisch** im Repo.
+
+**Geschafft, wenn** der Bot eine Notiz anpinnt und der Aufruf ohne Anmeldung abgelehnt wird.
+
+---
+
 ## Finale: Alle auf einer Pinnwand
 
 **Ziel:** Alle arbeiten gleichzeitig im selben Projekt.
@@ -164,7 +188,7 @@ Beides muss passen. Erst dann klappt ein Zugriff.
    ```
 
 5. Oben steht jetzt **Gemeinsames Team-Projekt**. Registriert euch neu, denn jedes Projekt hat eigene Konten.
-6. Schreibt Notizen, beobachtet die Online-Liste und versucht, fremde Notizen zu löschen.
+6. Schreibt Notizen, ruft den Bot, beobachtet die Online-Liste und versucht, fremde Notizen zu löschen.
 
 Fehlt euch noch ein Modul? Mit `npm run loesung -- alle` ist der Code vollständig. Euer Stand wird vorher gesichert.
 
