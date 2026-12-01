@@ -3,7 +3,6 @@ import { createClient } from '@supabase/supabase-js'
 const url = (import.meta.env.VITE_SUPABASE_URL ?? '').trim()
 const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '').trim()
 
-export const isTeamMode = import.meta.env.MODE === 'team'
 export const configProblem = findConfigProblem()
 export const projectId = configProblem ? '' : new URL(url).hostname.split('.')[0]
 

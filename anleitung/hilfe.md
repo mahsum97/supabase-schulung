@@ -39,7 +39,6 @@ Führt zuerst `npm run check` aus. Das findet die meisten Fehler.
 | `email rate limit exceeded` | Auch hier ist **Confirm email** noch an. |
 | `Email address … is invalid` | Eine andere Adresse verwenden, nicht `example.com` oder `test.com`. |
 | `User already registered` | Unter **Anmelden** mit dem vorhandenen Konto anmelden. |
-| Im Team-Projekt klappt die Anmeldung nicht | Dort braucht ihr ein neues Konto. Jedes Projekt hat eigene Nutzer. |
 
 ## Realtime und Bilder (Bonus)
 

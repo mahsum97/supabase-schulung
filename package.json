@@ -8,7 +8,6 @@
   },
   "scripts": {
     "dev": "vite",
-    "team": "vite --mode team",
     "build": "vite build",
     "check": "node scripts/check.mjs",
     "anonym": "node scripts/anonym.mjs",

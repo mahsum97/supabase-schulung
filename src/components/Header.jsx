@@ -1,4 +1,4 @@
-import { isTeamMode, projectId } from '../lib/supabase'
+import { projectId } from '../lib/supabase'
 
 const LIVE_TEXT = {
   on: 'Verbunden',
@@ -10,10 +10,7 @@ const LIVE_TEXT = {
 export default function Header({ user, name, live, online }) {
   return (
     <header className="header">
-      <div>
-        <h1>Team-Pinnwand</h1>
-        {isTeamMode && <p className="team">Gemeinsames Team-Projekt</p>}
-      </div>
+      <h1>Live-Pinnwand</h1>
       <dl className="facts">
         <Fact label="Projekt">{projectId}</Fact>
         <Fact label="Nutzer">{name}</Fact>

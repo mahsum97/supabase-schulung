@@ -21,6 +21,6 @@ alter table public.notes disable row level security;
 grant select, insert, update, delete on public.notes to anon, authenticated;
 
 insert into public.notes (content, color, author_name) values
-  ('Willkommen auf der Team-Pinnwand!', 'yellow', 'System'),
+  ('Willkommen auf der Live-Pinnwand!', 'yellow', 'System'),
   ('Diese Notiz gehört niemandem. Das wird in Modul 3 wichtig.', 'blue', 'System'),
   ('Supabase ist im Kern eine ganz normale Postgres-Datenbank.', 'green', 'System');

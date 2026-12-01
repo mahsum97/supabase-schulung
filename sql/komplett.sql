@@ -1,5 +1,5 @@
 -- ALLES AUF EINMAL
--- Für das Team-Projekt der Schulungsleitung oder für Nachzügler.
+-- Für alle, die in der Schulung nicht mehr mitkommen.
 -- Nur in einem frischen Projekt ausführen (sonst vorher zuruecksetzen.sql).
 -- Falls der Editor wegen fehlendem RLS warnt: OHNE automatischen Zusatz ausführen. RLS wird unten eingeschaltet.
 -- Die Edge Functions, das Secret und den Webhook legt ihr im Dashboard an (siehe anleitung/module.md).
@@ -27,7 +27,7 @@ alter table public.notes disable row level security;
 grant select, insert, update, delete on public.notes to anon, authenticated;
 
 insert into public.notes (content, color, author_name) values
-  ('Willkommen auf der Team-Pinnwand!', 'yellow', 'System'),
+  ('Willkommen auf der Live-Pinnwand!', 'yellow', 'System'),
   ('Diese Notiz gehört niemandem. Das wird in Modul 3 wichtig.', 'blue', 'System'),
   ('Supabase ist im Kern eine ganz normale Postgres-Datenbank.', 'green', 'System');
 

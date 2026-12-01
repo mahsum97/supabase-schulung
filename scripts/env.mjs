@@ -1,9 +1,9 @@
 import { copyFileSync, existsSync, readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
 
-// Liest .env.local (oder .env.team.local) und legt die Datei bei Bedarf an.
-export function readConfig(mode) {
-  const file = mode === 'team' ? '.env.team.local' : '.env.local'
+// Liest .env.local und legt die Datei bei Bedarf an.
+export function readConfig() {
+  const file = '.env.local'
   if (!existsSync(file)) {
     copyFileSync('.env.example', file)
     console.log(`Die Datei ${file} wurde neu angelegt.`)

@@ -60,7 +60,6 @@ label input, label textarea { font-size: 1rem; font-weight: 400; }
   background: var(--ink);
   color: #f2f6f1;
 }
-.team { color: #ffe08a; font-weight: 600; }
 .facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
 .fact { max-width: 18rem; }
 .fact dt { font-size: 0.8rem; color: #b6c9bf; }

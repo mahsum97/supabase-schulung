@@ -1,5 +1,7 @@
 # Anleitung
 
+**Wir gehen alle Module gemeinsam durch.** Die Schulungsleitung zeigt jeden Schritt, und ihr macht ihn auf eurem Rechner nach. Jeder arbeitet mit dem eigenen Supabase-Konto und dem eigenen Projekt.
+
 **So funktioniert es:** In `src/exercises/` ersetzt ihr die Zeilen mit `todo(...)`. Nach dem Speichern aktualisiert sich die App von selbst. Das **Protokoll** rechts in der App zeigt, was Supabase antwortet.
 
 **Ihr hängt fest?** Schaut in die [Hilfe](hilfe.md) oder setzt die Lösung ein, zum Beispiel mit `npm run loesung -- 1`. Euer Stand wird vorher in `meine-versuche/` gesichert.
@@ -54,7 +56,7 @@ Im Dashboard können einzelne Menüpunkte inzwischen etwas anders heißen.
 1. Öffnet im Dashboard den **SQL Editor** und kopiert den Inhalt von [`sql/1_datenbank.sql`](../sql/1_datenbank.sql) hinein. Klickt auf **Run**.
    > Warnt der Editor, weil RLS fehlt? Führt das Skript trotzdem **ohne RLS** aus. Wir brauchen die Lücke gleich für ein Experiment und schließen sie in Modul 3.
 2. Seht euch die Tabelle `notes` im **Table Editor** an.
-3. Löst die Aufgaben **1a** und **1b** in [`src/exercises/1-database.js`](../src/exercises/1-database.js). Aufgabe 1a machen wir gemeinsam. Ändern und Löschen sind schon fertig.
+3. Löst die Aufgaben **1a** und **1b** in [`src/exercises/1-database.js`](../src/exercises/1-database.js). Ändern und Löschen sind schon fertig.
 4. Probiert in der App alles aus. Seht euch dazu in den Entwicklertools des Browsers (F12) unter **Netzwerk** die Anfragen an `/rest/v1/notes` an. Das ist die API, die Supabase aus der Tabelle erzeugt.
 
 **Experiment:** Was kann ein Fremder, der nur eure URL und den öffentlichen Schlüssel kennt?
@@ -99,7 +101,7 @@ Beides muss passen. Erst dann klappt ein Zugriff.
    Alle Notizen sind weg, aber es gibt keinen Fehler. Sie sind noch in der Datenbank, nur nicht mehr sichtbar.
 2. **Lesen und Anlegen:** Führt [`sql/3b_lesen_und_anlegen.sql`](../sql/3b_lesen_und_anlegen.sql) aus und klickt auf **Neu laden**. Die Notizen sind wieder da.
 3. Versucht, eine **eigene** Notiz zu löschen. Das Protokoll meldet **0 Zeilen und keinen Fehler**. Es fehlt noch eine Regel.
-4. **Gemeinsam:** Ersetzt in [`sql/3c_aufgabe.sql`](../sql/3c_aufgabe.sql) die drei `???`, sodass jeder nur eigene Notizen ändern und löschen darf. Führt das Skript aus.
+4. Ersetzt in [`sql/3c_aufgabe.sql`](../sql/3c_aufgabe.sql) die drei `???`, sodass jeder nur eigene Notizen ändern und löschen darf. Führt das Skript aus.
    (Lösung: [`loesungen/3c_aufgabe.sql`](../loesungen/3c_aufgabe.sql))
 5. **Test:**
    - Die eigene Notiz löschen: klappt.
@@ -238,32 +240,6 @@ Geht es nicht weiter? `npm run loesung -- 6` setzt auch den fertigen Servercode 
 > **Merken:** Die Datenbank wartet nicht auf die Function. Die Notiz wird also auch dann gespeichert, wenn die Function einen Fehler hat. Deshalb müsst ihr bei Problemen in die **Logs** schauen, denn die App zeigt den Fehler nicht an.
 
 **Geschafft, wenn** der Bot auf `@bot` genau einmal antwortet und bei anderen Notizen nichts schreibt.
-
----
-
-## Finale: Alle auf einer Pinnwand
-
-**Ziel:** Alle arbeiten gleichzeitig im selben Projekt.
-
-1. Beendet die laufende App mit `Strg + C`.
-2. Legt die Datei für das Team-Projekt an:
-
-   ```bash
-   npm run check -- team
-   ```
-
-3. Tragt in `.env.team.local` die URL und den Publishable Key der Schulungsleitung ein.
-4. Prüft die Verbindung und startet die App:
-
-   ```bash
-   npm run check -- team
-   npm run team
-   ```
-
-5. Oben steht jetzt **Gemeinsames Team-Projekt**. Registriert euch neu, denn jedes Projekt hat eigene Konten.
-6. Schreibt Notizen mit **@bot**, beobachtet die Online-Liste und versucht, fremde Notizen zu löschen. Die Edge Functions laufen hier im Projekt der Schulungsleitung.
-
-Fehlt euch noch ein Modul? Mit `npm run loesung -- alle` ist der Code vollständig. Euer Stand wird vorher gesichert.
 
 ---
 

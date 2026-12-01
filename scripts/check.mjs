@@ -1,9 +1,6 @@
-// Prüft, ob alles für die Schulung bereit ist.
-//   npm run check          prüft das eigene Projekt (.env.local)
-//   npm run check -- team  prüft das Team-Projekt (.env.team.local)
+// Prüft, ob alles für die Schulung bereit ist: npm run check
 import { isSecretKey, readConfig, request } from './env.mjs'
 
-const mode = process.argv[2]
 let failed = false
 
 const ok = (text) => console.log(`  OK       ${text}`)
@@ -13,13 +10,13 @@ const bad = (text) => {
   console.log(`  FEHLER   ${text}`)
 }
 
-console.log(`\nPrüfung: ${mode === 'team' ? 'Team-Projekt' : 'eigenes Projekt'}\n`)
+console.log('\nPrüfung\n')
 
 const [major, minor] = process.versions.node.split('.').map(Number)
 if (major > 22 || (major === 22 && minor >= 12)) ok(`Node.js ${process.versions.node}`)
 else bad(`Node.js ${process.versions.node} ist zu alt. Nötig ist 22.12 oder neuer.`)
 
-const { file, url, key, filled } = readConfig(mode)
+const { file, url, key, filled } = readConfig()
 if (!filled) {
   bad(`Bitte URL und Publishable Key in ${file} eintragen.`)
 } else if (isSecretKey(key)) {

@@ -1,4 +1,4 @@
-# Supabase-Schulung: Team-Pinnwand
+# Supabase-Schulung: Live-Pinnwand
 
 In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Oberfläche ist fertig. Ihr ergänzt die Aufrufe an Supabase, die Regeln in der Datenbank und den Servercode. **Der Schwerpunkt liegt auf Edge Functions (Module 5 bis 7).**
 
@@ -12,7 +12,6 @@ In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Ob
 | **5** | **Edge Function aufrufen** | Dashboard, `supabase/functions/pinnwand-bot/`, `src/exercises/5-call-bot.js`, `sql/5_edge_function.sql` |
 | **6** | **Daten senden und prüfen** | Dashboard, `supabase/functions/bot-auftrag/`, `src/exercises/6-bot-request.js` |
 | **7** | **Automatisch starten (Webhook)** | Dashboard, `supabase/functions/bot-antwort/` |
-| Finale | Alle auf einer Pinnwand | `.env.team.local` |
 
 ## Voraussetzungen
 
@@ -40,8 +39,6 @@ npm run check
 | `npm run check` | Prüft Node.js, Zugangsdaten, Verbindung und Realtime |
 | `npm run anonym` | Versucht als Fremder, in eurem Projekt zu lesen und zu schreiben |
 | `npm run loesung -- 1` | Setzt die Lösung für Modul 1 ein und sichert vorher euren Stand. Möglich sind auch andere Module, `bonus` und `alle`. |
-| `npm run check -- team` | Legt `.env.team.local` an und prüft das Team-Projekt |
-| `npm run team` | Startet die App mit dem gemeinsamen Team-Projekt |
 
 ## Mehr
 
@@ -49,11 +46,11 @@ npm run check
 - [Hilfe bei Problemen](anleitung/hilfe.md)
 - [Bonusaufgaben](anleitung/bonus.md)
 - Bilder hochladen (Storage) ist eine der Bonusaufgaben.
-- Für die Schulungsleitung: [Leitfaden](trainer/leitfaden.md) und [Einladung](trainer/einladung.md)
+- Für die Schulungsleitung: [Leitfaden](trainer/leitfaden.md), [Theorie zum Erklären](trainer/theorie.md) und [Einladung](trainer/einladung.md)
 
 ## Sicherheit
 
 - In die App gehört nur der **Publishable Key** (`sb_publishable_…`). Der **Secret Key** (`sb_secret_…`) umgeht alle Regeln und bleibt auf dem Server.
 - Auch das `WEBHOOK_SECRET` aus Modul 7 ist geheim. Es steht nur im Dashboard, nie im Code.
-- `.env.local` und `.env.team.local` werden nicht eingecheckt.
+- `.env.local` wird nicht eingecheckt.
 - In Modul 1 ist die Tabelle **absichtlich ungeschützt**. Verwendet nur ein neues Testprojekt und keine echten Daten.
