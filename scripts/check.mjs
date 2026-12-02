@@ -25,7 +25,6 @@ if (!filled) {
   ok(`Zugangsdaten in ${file} gefunden`)
   if (await checkAuth()) {
     await checkTable()
-    await checkWebSocket()
   }
 }
 
@@ -69,21 +68,4 @@ async function checkTable() {
   } catch (error) {
     bad(`Die Datenbank-API antwortet nicht richtig (${error.message}).`)
   }
-}
-
-async function checkWebSocket() {
-  const address = `${url.replace(/^http/, 'ws')}/realtime/v1/websocket?apikey=${encodeURIComponent(key)}&vsn=1.0.0`
-  const connected = await new Promise((resolve) => {
-    const socket = new WebSocket(address)
-    const timer = setTimeout(() => finish(false), 10_000)
-    function finish(result) {
-      clearTimeout(timer)
-      resolve(result)
-      socket.close()
-    }
-    socket.addEventListener('open', () => finish(true))
-    socket.addEventListener('error', () => finish(false))
-  })
-  if (connected) ok('Der WebSocket für Realtime funktioniert')
-  else bad('Der WebSocket für Realtime klappt nicht. Oft blockiert ihn eine Firewall oder ein Proxy.')
 }

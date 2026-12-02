@@ -2,9 +2,9 @@
 
 **Wir gehen alle Module gemeinsam durch.** Die Schulungsleitung zeigt jeden Schritt, und ihr macht ihn auf eurem Rechner nach. Jeder arbeitet mit dem eigenen Supabase-Konto und dem eigenen Projekt.
 
-**So funktioniert es:** In `src/exercises/` ersetzt ihr die Zeilen mit `todo(...)`. Nach dem Speichern aktualisiert sich die App von selbst. Das **Protokoll** rechts in der App zeigt, was Supabase antwortet.
+**So funktioniert es:** Die Lösungen stehen **auskommentiert** direkt bei den Aufgaben. Entfernt davor die `//` und speichert (in VS Code: Zeilen markieren und `Strg + #`). Die Zeile `todo(...)` darunter kann stehen bleiben. Das **Protokoll** rechts in der App zeigt, was Supabase antwortet.
 
-**Ihr hängt fest?** Schaut in die [Hilfe](hilfe.md) oder setzt die Lösung ein, zum Beispiel mit `npm run loesung -- 1`. Euer Stand wird vorher in `meine-versuche/` gesichert.
+**Ihr hängt fest?** Schaut in die [Hilfe](hilfe.md).
 
 Im Dashboard können einzelne Menüpunkte inzwischen etwas anders heißen.
 
@@ -101,41 +101,30 @@ Beides muss passen. Erst dann klappt ein Zugriff.
    Alle Notizen sind weg, aber es gibt keinen Fehler. Sie sind noch in der Datenbank, nur nicht mehr sichtbar.
 2. **Lesen und Anlegen:** Führt [`sql/3b_lesen_und_anlegen.sql`](../sql/3b_lesen_und_anlegen.sql) aus und klickt auf **Neu laden**. Die Notizen sind wieder da.
 3. Versucht, eine **eigene** Notiz zu löschen. Das Protokoll meldet **0 Zeilen und keinen Fehler**. Es fehlt noch eine Regel.
-4. Ersetzt in [`sql/3c_aufgabe.sql`](../sql/3c_aufgabe.sql) die drei `???`, sodass jeder nur eigene Notizen ändern und löschen darf. Führt das Skript aus.
-   (Lösung: [`loesungen/3c_aufgabe.sql`](../loesungen/3c_aufgabe.sql))
+4. **Ändern und Löschen:** Überlegt zuerst, wie die Regeln aussehen müssen. Kopiert dann das SQL zwischen `/*` und `*/` aus [`sql/3c_aufgabe.sql`](../sql/3c_aufgabe.sql) und führt es aus.
 5. **Test:**
    - Die eigene Notiz löschen: klappt.
    - Eine Notiz von „System“ löschen: 0 Zeilen.
    - `npm run anonym` noch einmal ausführen: Beides wird abgelehnt.
 
+6. **Beispiel: Private Notizen**
+   1. Öffnet die App zusätzlich in einem **privaten Fenster** und legt dort ein zweites Konto an (zum Beispiel `name+2@firma.de`, es wird keine Mail verschickt).
+   2. Legt mit dem **ersten** Konto eine neue Notiz an. Klickt im zweiten Fenster auf **Neu laden**: Beide sehen sie.
+   3. Führt [`sql/3d_private_notizen.sql`](../sql/3d_private_notizen.sql) aus und ladet in beiden Fenstern neu. **Überraschung:** Die private Notiz ist noch für beide sichtbar. Mehrere Regeln sind mit **ODER** verknüpft, und die alte Regel erlaubt weiterhin alles.
+   4. Führt nur die letzte Zeile des Skripts **ohne `--`** aus und ladet in beiden Fenstern neu. Jetzt sieht nur noch das erste Konto die Notiz, obwohl beide Fenster **dieselbe Abfrage** schicken.
+
 > **Merken:** Die Knöpfe sind bei fremden Notizen weiterhin da. Den Schutz übernimmt die Datenbank, nicht die Oberfläche.
 
-**Geschafft, wenn** alle drei Tests so ausgehen wie beschrieben.
+**Geschafft, wenn** alle Tests so ausgehen wie beschrieben.
 
 ---
 
-## Modul 4: Realtime
-
-**Ziel:** Änderungen erscheinen sofort in allen Fenstern.
-
-1. Löst die Aufgabe **4** in [`src/exercises/4-realtime.js`](../src/exercises/4-realtime.js) und ladet die Seite neu. Oben steht jetzt **Verbunden**.
-2. Öffnet die App zusätzlich in einem **privaten Fenster** und legt dort ein zweites Konto an. Tipp: Viele Mailanbieter unterstützen Adressen wie `name+2@firma.de`. Es wird keine Mail verschickt.
-3. Stellt beide Fenster nebeneinander und legt eine Notiz an. Im anderen Fenster passiert noch nichts.
-4. Führt [`sql/4_realtime.sql`](../sql/4_realtime.sql) aus und legt noch eine Notiz an. Jetzt erscheint sie sofort im anderen Fenster.
-5. Schaut oben bei **Online**: Dort stehen beide Konten. Das ist **Presence** (siehe [`src/lib/presence.js`](../src/lib/presence.js)).
-
-**Gut zu wissen:** Beim Anlegen und Ändern prüft Realtime die RLS-Regeln. Bei gelöschten Zeilen geht das nicht. Mit RLS wird dann nur der Primärschlüssel verschickt, deshalb sollte er nichts Vertrauliches enthalten.
-
-**Geschafft, wenn** eine Notiz aus dem einen Fenster ohne Neuladen im anderen erscheint.
-
----
-
-## Modul 5: Edge Function aufrufen
+## Modul 4: Edge Function aufrufen
 
 **Ziel:** Ein Pinnwand-Bot schreibt Notizen. Sein Code läuft auf dem Server, dort bleibt auch der geheime Schlüssel.
 
-1. Öffnet [`supabase/functions/pinnwand-bot/index.ts`](../supabase/functions/pinnwand-bot/index.ts) und löst Aufgabe **5a**: Ergänzt einen eigenen Spruch. Speichert die Datei.
-2. **So veröffentlicht ihr eine Function** (das braucht ihr auch in Modul 6 und 7):
+1. Öffnet [`supabase/functions/pinnwand-bot/index.ts`](../supabase/functions/pinnwand-bot/index.ts) und löst Aufgabe **4a**: Ergänzt einen eigenen Spruch. Speichert die Datei.
+2. **So veröffentlicht ihr eine Function** (das braucht ihr auch in Modul 5 und 6):
    1. Klickt im Dashboard auf **Edge Functions → Deploy a new function → Via Editor**.
    2. Gebt ihr **vor dem Veröffentlichen** den genauen Namen, hier `pinnwand-bot`.
    3. Ersetzt den Beispielcode im Editor komplett durch den Inhalt eurer `index.ts`.
@@ -143,9 +132,9 @@ Beides muss passen. Erst dann klappt ein Zugriff.
 
    Nach einer Änderung öffnet ihr die Function, ersetzt den Code und klickt auf **Deploy updates**.
    > Den Secret Key müsst ihr **nicht** eintragen. Supabase stellt ihn der Function automatisch bereit.
-3. Löst die Aufgabe **5b** in [`src/exercises/5-call-bot.js`](../src/exercises/5-call-bot.js).
+3. Löst die Aufgabe **4b** in [`src/exercises/4-call-bot.js`](../src/exercises/4-call-bot.js).
 4. Meldet euch in der App an und klickt auf **Bot rufen**. Im Protokoll erscheint `42501 · permission denied`. Überlegt: Warum klappt es trotz Secret Key nicht?
-5. Führt [`sql/5_edge_function.sql`](../sql/5_edge_function.sql) aus und ruft den Bot noch einmal. Jetzt klappt es. Seid ihr in zwei Fenstern angemeldet, erscheint die Notiz in beiden.
+5. Führt [`sql/4_edge_function.sql`](../sql/4_edge_function.sql) aus und ruft den Bot noch einmal. Jetzt klappt es.
 6. Öffnet im Dashboard die Function und dort **Logs**. Dort steht, welche Nutzer-ID den Bot gerufen hat. Das kann einen Moment dauern.
 
 **Experiment:** Meldet euch ab und klickt noch einmal auf **Bot rufen**. Die Function lehnt die Anfrage mit `401` ab. Meldet euch danach wieder an.
@@ -158,19 +147,19 @@ Beides muss passen. Erst dann klappt ein Zugriff.
 
 ---
 
-## Modul 6: Daten senden und prüfen
+## Modul 5: Daten senden und prüfen
 
-**Ziel:** Die App schickt einen Text an den Server. Die Function prüft ihn und arbeitet erst mit dem Secret Key, dann mit den Rechten des Nutzers. Ihr braucht den `GRANT` aus Modul 5.
+**Ziel:** Die App schickt einen Text an den Server. Die Function prüft ihn und arbeitet erst mit dem Secret Key, dann mit den Rechten des Nutzers. Ihr braucht den `GRANT` aus Modul 4.
 
-1. Öffnet [`supabase/functions/bot-auftrag/index.ts`](../supabase/functions/bot-auftrag/index.ts) und löst Aufgabe **6a**: Lehnt Texte mit Links ab. Ändert bei **6c noch nichts**.
-2. Veröffentlicht die Function unter dem Namen `bot-auftrag`, wie in [Modul 5, Schritt 2](#modul-5-edge-function-aufrufen).
-3. Löst die Aufgabe **6b** in [`src/exercises/6-bot-request.js`](../src/exercises/6-bot-request.js).
+1. Öffnet [`supabase/functions/bot-auftrag/index.ts`](../supabase/functions/bot-auftrag/index.ts) und löst Aufgabe **5a**: Lehnt Texte mit Links ab. Ändert bei **5c noch nichts**.
+2. Veröffentlicht die Function unter dem Namen `bot-auftrag`, wie in [Modul 4, Schritt 2](#modul-4-edge-function-aufrufen).
+3. Löst die Aufgabe **5b** in [`src/exercises/5-bot-request.js`](../src/exercises/5-bot-request.js).
 4. Meldet euch an, schreibt einen Text in das Feld und klickt auf **Über den Bot**. Testet nacheinander:
    - `Hi`: Das ist zu kurz und wird mit `400` abgelehnt.
    - `Siehe https://example.org`: Links werden mit `400` abgelehnt.
    - `Hallo vom Server`: Der Text wird angepinnt.
 5. Seht euch die neue Notiz an. Dort steht **„gehört niemandem“**. Versucht, sie zu löschen. Warum klappt das nicht?
-6. Löst Aufgabe **6c**: Ersetzt in `index.ts` `ctx.supabaseAdmin` durch `ctx.supabase`. **Veröffentlicht die Function danach noch einmal** (Deploy updates).
+6. Löst Aufgabe **5c**: Entkommentiert in `index.ts` die Zeile `db = ctx.supabase`. **Veröffentlicht die Function danach noch einmal** (Deploy updates).
 7. Schickt noch einen Text über den Bot. Jetzt steht dort **„(du)“**, und ihr könnt die Notiz löschen.
 
 | | `ctx.supabaseAdmin` | `ctx.supabase` |
@@ -186,17 +175,15 @@ Beides muss passen. Erst dann klappt ein Zugriff.
 
 **Geschafft, wenn** kurze Texte und Links abgelehnt werden und die neue Notiz euch gehört.
 
-Geht es nicht weiter? `npm run loesung -- 6` setzt auch den fertigen Servercode ein. Danach müsst ihr `bot-auftrag` noch einmal veröffentlichen.
-
 ---
 
-## Modul 7: Automatisch starten mit einem Webhook
+## Modul 6: Automatisch starten mit einem Webhook
 
-**Ziel:** Sobald jemand eine Notiz mit **@bot** anlegt, ruft die Datenbank selbst eine Function auf. Dann antwortet der Bot. Ihr braucht den `GRANT` aus Modul 5.
+**Ziel:** Sobald jemand eine Notiz mit **@bot** anlegt, ruft die Datenbank selbst eine Function auf. Dann antwortet der Bot. Ihr braucht den `GRANT` aus Modul 4.
 
 > **Vorsicht, Endlosschleife!** Auch die Antwort des Bots ist eine neue Notiz und löst den Webhook wieder aus. Der Schutz dagegen ist schon eingebaut: Der Bot ignoriert Notizen ohne `user_id`, also auch seine eigenen. **Entfernt diesen Teil nicht.** Wenn der Bot trotzdem ständig antwortet, löscht sofort den Webhook.
 
-1. Öffnet [`supabase/functions/bot-antwort/index.ts`](../supabase/functions/bot-antwort/index.ts) und löst Aufgabe **7a**: Ergänzt eine eigene Regel, zum Beispiel:
+1. Öffnet [`supabase/functions/bot-antwort/index.ts`](../supabase/functions/bot-antwort/index.ts) und löst Aufgabe **6a**: Ergänzt eine eigene Regel, zum Beispiel:
 
    ```js
    if (text.includes('pizza')) return 'Für mich bitte mit extra Käse!'
@@ -211,7 +198,7 @@ Geht es nicht weiter? `npm run loesung -- 6` setzt auch den fertigen Servercode 
 3. Öffnet im Dashboard **Edge Functions → Secrets** und speichert es:
    - **Name (Key):** `WEBHOOK_SECRET`
    - **Wert (Value):** euer kopiertes Secret
-4. Veröffentlicht die Function unter dem Namen `bot-antwort`, wie in [Modul 5, Schritt 2](#modul-5-edge-function-aufrufen).
+4. Veröffentlicht die Function unter dem Namen `bot-antwort`, wie in [Modul 4, Schritt 2](#modul-4-edge-function-aufrufen).
 5. Öffnet im Dashboard **Integrations → Database Webhooks**. Aktiviert die Webhooks, falls ihr danach gefragt werdet. Legt dann einen neuen Webhook an:
 
    | Feld | Wert |
@@ -232,7 +219,7 @@ Geht es nicht weiter? `npm run loesung -- 6` setzt auch den fertigen Servercode 
    | `x-webhook-secret` | euer kopiertes Secret | Damit erkennt die Function euren Webhook. |
 
    > Klickt hier **nicht** auf **Add secret key**. Der Secret Key würde lesbar in der Datenbank stehen, zum Beispiel auch in einem Export. Auch unser eigenes Secret steht dort. Damit kann man aber nur den Bot auslösen und nicht auf alle Daten zugreifen.
-7. Legt mit **Anpinnen** diese Notiz an: `@bot Magst du Kaffee?` Kurz darauf erscheint die Antwort ohne Neuladen.
+7. Legt mit **Anpinnen** diese Notiz an: `@bot Magst du Kaffee?` Wartet kurz und klickt auf **Neu laden**. Dann erscheint die Antwort.
 8. Öffnet die **Logs** der Function. Ihr seht zwei Aufrufe: „Antwort auf Notiz …“ und danach „Keine Antwort: Notiz ohne Nutzer“. **Beim zweiten Aufruf hat der Schutz die Endlosschleife verhindert.**
 
 **Experiment:** Ändert im Webhook den Wert von `x-webhook-secret` und schreibt noch einmal an `@bot`. Die Notiz wird gespeichert, aber der Bot antwortet nicht. In den Logs steht „Falsches Webhook-Secret“. Tragt danach wieder den richtigen Wert ein. Könnt ihr den Webhook nicht bearbeiten, löscht ihn und legt ihn neu an.

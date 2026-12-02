@@ -49,7 +49,7 @@ export default function Composer({ canUpload, onCreate, onSendToBot }) {
         )}
         <div className="composer-actions">
           <button type="button" disabled={disabled} onClick={handleBot}>
-            Über den Bot (Modul 6)
+            Über den Bot (Modul 5)
           </button>
           <button type="submit" className="primary" disabled={disabled}>
             Anpinnen

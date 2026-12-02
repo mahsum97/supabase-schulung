@@ -14,17 +14,16 @@ Für 3 bis 4 Personen, höchstens 4 Stunden. **Ihr geht alle Module gemeinsam du
 | 1:05 | 15 min | Modul 1: Datenbank und API |
 | 1:20 | 20 min | Modul 2: Anmeldung |
 | 1:40 | 10 min | Pause |
-| 1:50 | 20 min | Modul 3: Zugriffsregeln (RLS) |
-| 2:10 | 15 min | Modul 4: Realtime |
-| 2:25 | 10 min | Pause |
-| **2:35** | **20 min** | **Modul 5: Edge Function aufrufen** |
-| **2:55** | **20 min** | **Modul 6: Daten senden und prüfen** |
-| **3:15** | **20 min** | **Modul 7: Automatisch starten (Webhook)** |
-| 3:35 | 15 min | Einordnung, Fragen, Feedback |
-| 3:50 | 10 min | Puffer |
+| 1:50 | 30 min | Modul 3: Zugriffsregeln (RLS) |
+| 2:20 | 10 min | Pause |
+| **2:30** | **20 min** | **Modul 4: Edge Function aufrufen** |
+| **2:50** | **20 min** | **Modul 5: Daten senden und prüfen** |
+| **3:10** | **20 min** | **Modul 6: Automatisch starten (Webhook)** |
+| 3:30 | 15 min | Einordnung, Fragen, Feedback |
+| 3:45 | 15 min | Puffer |
 | 4:00 | | Ende. Die Bonusaufgaben sind für danach. |
 
-Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 5 bis 7). Darin ist die Theorie zu Edge Functions schon enthalten, plant dafür etwa 3 bis 5 Minuten je Modul ein. RLS ist kürzer, aber weiterhin wichtig. Sonst versteht man nicht, warum eine Function mit Secret Key selbst prüfen muss, wer sie aufruft.
+Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 4 bis 6). Darin ist die Theorie zu Edge Functions schon enthalten, plant dafür etwa 3 bis 5 Minuten je Modul ein. RLS ist kürzer, aber weiterhin wichtig. Sonst versteht man nicht, warum eine Function mit Secret Key selbst prüfen muss, wer sie aufruft.
 
 ### So läuft jedes Modul ab
 
@@ -37,11 +36,10 @@ Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 5 bis 7). Darin i
 
 1. Zuerst den **Puffer** nutzen.
 2. **Theorie am Anfang kürzen:** Was unter „Wenn Zeit ist“ steht, weglassen. Spart etwa 5 Minuten.
-3. **Modul 4 abkürzen:** Alle holen den Code mit `npm run loesung -- 4` und führen nur noch das SQL aus. Spart etwa 5 Minuten.
-4. **Modul 2 abkürzen:** Nur 2a gemeinsam schreiben, dann `npm run loesung -- 2`. Spart etwa 5 Minuten.
-5. **Modul 7 nur zeigen:** Nur du richtest den Webhook in deinem Projekt ein, die anderen schauen zu. Spart etwa 5 bis 10 Minuten.
+3. **Beispiel 3d nur zeigen.** Spart etwa 5 Minuten.
+4. **Modul 6 nur zeigen:** Nur du richtest den Webhook in deinem Projekt ein, die anderen schauen zu. Spart etwa 5 bis 10 Minuten.
 
-Überspringt auf keinen Fall Modul 3 und das SQL aus Modul 5. Ohne sie fehlen die Grundlagen und der nötige `GRANT`.
+Überspringt auf keinen Fall Modul 3 und das SQL aus Modul 4. Ohne sie fehlen die Grundlagen und der nötige `GRANT`.
 
 ## Vorbereitung
 
@@ -49,9 +47,9 @@ Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 5 bis 7). Darin i
 
 - [x] Das Repo ist öffentlich: https://github.com/mahsum97/supabase-schulung. Die Adresse steht schon in allen Unterlagen und auf Folie 8.
 - [ ] Die [Einladung](einladung.md) verschicken.
-- [ ] Mit der IT klären, ob das **Firmennetz** GitHub, npm, `supabase.com` und `*.supabase.co` erlaubt, auch **WebSockets**.
+- [ ] Mit der IT klären, ob das **Firmennetz** GitHub, npm, `supabase.com` und `*.supabase.co` erlaubt.
 - [ ] [`theorie.md`](theorie.md) lesen.
-- [ ] **Die Schulung einmal komplett mit einem echten Supabase-Projekt durchspielen**, am besten im Firmennetz. Besonders wichtig sind die Module 5 bis 7.
+- [ ] **Die Schulung einmal komplett mit einem echten Supabase-Projekt durchspielen**, am besten im Firmennetz. Besonders wichtig sind die Module 4 bis 6.
 
 ### Nach dem Probelauf
 
@@ -68,7 +66,7 @@ Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 5 bis 7). Darin i
 
 ### 0:00 Begrüßung (5 min)
 
-- Stell Ziel und Ablauf vor: Am Ende hat jeder eine eigene Live-Pinnwand mit einem Bot, der auf `@bot` antwortet.
+- Stell Ziel und Ablauf vor: Am Ende hat jeder eine eigene Pinnwand mit einem Bot, der auf `@bot` antwortet.
 - Frag kurz: Wer kennt React? Wer hat schon mit SQL gearbeitet? So kannst du das Tempo anpassen.
 
 ### 0:05 Theorie (25 min)
@@ -95,39 +93,35 @@ Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 5 bis 7). Darin i
 - Zeigt den Wechsel der Postgres-Rolle und die neue `user_id` im Table Editor.
 - Der Anzeigename kommt aus den Nutzer-Metadaten. Die kann jeder selbst ändern, sie taugen also **nicht** als Nachweis oder für Rechte. Verlässlich ist nur `user_id`.
 
-### 1:50 Modul 3 (20 min)
+### 1:50 Modul 3 (30 min)
 
 - 3a und 3b gemeinsam ausführen. Vor jedem „Neu laden“ fragen: **„Was passiert jetzt?“**
 - Zwei Aha-Momente:
   1. RLS ohne Regel: Beim Lesen kommt kein Fehler, sondern eine leere Liste.
   2. Verbotenes Löschen: Auch hier kommt kein Fehler, sondern es sind 0 Zeilen betroffen. Das `.select()` nach `.delete()` macht das sichtbar.
 - Löst 3c gemeinsam. Besprecht dabei den Unterschied zwischen `using` und `with check`. Ohne passendes `with check` könnte man beim Anlegen eine fremde `user_id` eintragen.
-- Zum Schluss führen alle noch einmal `npm run anonym` aus. Diesmal wird beides abgelehnt.
+- Danach führen alle noch einmal `npm run anonym` aus. Diesmal wird beides abgelehnt.
+- **Beispiel 3d (etwa 10 min):** Zwei Konten schicken dieselbe Abfrage, bekommen am Ende aber verschiedene Zeilen. Fragt vor dem ersten Neuladen: „Sieht das zweite Konto die private Notiz noch?“ **Ja**, denn Regeln sind mit ODER verknüpft. Erst wenn die alte Regel gelöscht ist, wird die Notiz versteckt.
 - **Häufige Frage:** „Warum `(select auth.uid())` statt `auth.uid()`?“ So kann Postgres den Wert einmal pro Abfrage berechnen und nicht für jede Zeile neu. Das ist bei großen Tabellen schneller.
 
-### 2:10 Modul 4 (15 min)
-
-- Erst den Code schreiben, dann das SQL ausführen. So sieht man, dass Realtime für jede Tabelle eingeschaltet werden muss.
-- Sind wenige Minuten übrig, erklärt die drei Arten: **Postgres Changes** (Datenbank-Änderungen), **Broadcast** (Nachrichten) und **Presence** (wer ist online). Bei sehr vielen Verbindungen empfiehlt Supabase Broadcast.
-
-### 2:35 Modul 5 (20 min)
+### 2:30 Modul 4 (20 min)
 
 - Zeigt zuerst `pinnwand-bot/index.ts`. Die wichtigste Frage: **Wo liegt der Secret Key?** Er steht weder im Repo noch im Browser. Supabase stellt ihn nur den Functions bereit.
-- Veröffentlicht die erste Function gemeinsam und achtet bei allen auf den Namen **`pinnwand-bot`**. Die Schritte brauchen alle auch in Modul 6 und 7.
-- **Aha-Moment:** Der erste Aufruf scheitert absichtlich mit `42501`. Der Secret Key umgeht RLS, braucht aber trotzdem einen `GRANT`. Danach führen alle `5_edge_function.sql` aus. Klappt es bei jemandem sofort, hatte das Projekt den `GRANT` schon automatisch vergeben.
-- **Wichtig:** Alle müssen `5_edge_function.sql` ausgeführt haben, bevor es weitergeht. Modul 6 und 7 brauchen den `GRANT` auch.
+- Veröffentlicht die erste Function gemeinsam und achtet bei allen auf den Namen **`pinnwand-bot`**. Die Schritte brauchen alle auch in Modul 5 und 6.
+- **Aha-Moment:** Der erste Aufruf scheitert absichtlich mit `42501`. Der Secret Key umgeht RLS, braucht aber trotzdem einen `GRANT`. Danach führen alle `4_edge_function.sql` aus. Klappt es bei jemandem sofort, hatte das Projekt den `GRANT` schon automatisch vergeben.
+- **Wichtig:** Alle müssen `4_edge_function.sql` ausgeführt haben, bevor es weitergeht. Modul 5 und 6 brauchen den `GRANT` auch.
 - Danach melden sich alle ab und rufen den Bot noch einmal. Die Function lehnt mit `401` ab. Anschließend wieder anmelden.
 - **Häufige Frage:** „Reicht `verify_jwt` nicht aus?“ Nein. Diese Standardprüfung lässt auch Anfragen durch, die nur den öffentlichen Schlüssel mitschicken. Deshalb prüft unser Code mit `auth: 'user'` selbst.
 
-### 2:55 Modul 6 (20 min)
+### 2:50 Modul 5 (20 min)
 
 - Fragt vor dem ersten Test: **„Warum reicht es nicht, den Text schon in der App zu prüfen?“** Weil man die Function auch ohne unsere App aufrufen kann.
-- Löst 6a und 6b gemeinsam. **6c kommt erst nach dem ersten Test**, sonst sieht man den Unterschied nicht.
+- Löst 5a und 5b gemeinsam. **5c kommt erst nach dem ersten Test**, sonst sieht man den Unterschied nicht.
 - **Aha-Moment:** Mit `ctx.supabaseAdmin` gehört die Notiz niemandem. Mit `ctx.supabase` gehört sie dem Nutzer, obwohl sich nur ein Wort geändert hat.
-- Häufigster Fehler: Nach 6c wurde die Function nicht **neu veröffentlicht**.
+- Häufigster Fehler: Nach 5c wurde die Function nicht **neu veröffentlicht**.
 - **Wichtig für die Praxis:** Über **Anpinnen** gehen Links weiterhin. Eine Prüfung in der Function hilft nur, wenn es keinen anderen Weg gibt. Sammelt Ideen: eine Regel in der Datenbank oder das direkte Anlegen verbieten.
 
-### 3:15 Modul 7 (20 min)
+### 3:10 Modul 6 (20 min)
 
 - Geht die Schritte **gemeinsam und der Reihe nach** durch: Regel, Secret, Function, Webhook, Test. Hier gibt es die meisten Klicks im Dashboard.
 - **Vor dem Bildschirmteilen:** Das Secret und die Werte der Header nicht zeigen. Bildschirmteilen kurz anhalten, wenn du sie einträgst. Jeder erzeugt ein eigenes Secret.
@@ -137,7 +131,7 @@ Der Schwerpunkt sind die **60 Minuten Edge Functions** (Module 5 bis 7). Darin i
 - **Häufige Frage:** „Was passiert, wenn die Function ausfällt?“ Die Notiz wird trotzdem gespeichert, die Antwort fehlt aber. Der Webhook versucht es nicht automatisch noch einmal. Für wichtige Aufgaben braucht man eine Warteschlange.
 - Wer den Bot missbrauchen will, kann ihn oft rufen. In echten Projekten begrenzt man deshalb die Aufrufe pro Nutzer.
 
-### 3:35 Abschluss (15 min)
+### 3:30 Abschluss (15 min)
 
 - Besprecht die Folien zur Einordnung. Fragt: „Für welches unserer Projekte würde Supabase passen, für welches nicht?“
 - Bevor ihr echte Daten speichert, klärt **Datenschutz, Auftragsverarbeitung, Region, Backups und Kosten** mit den zuständigen Stellen. Die aktuellen Preise stehen auf [supabase.com/pricing](https://supabase.com/pricing).

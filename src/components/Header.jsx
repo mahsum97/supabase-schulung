@@ -1,26 +1,15 @@
 import { projectId } from '../lib/supabase'
 
-const LIVE_TEXT = {
-  on: 'Verbunden',
-  waiting: 'Verbindet …',
-  todo: 'Noch offen (Modul 4)',
-  error: 'Nicht verbunden',
-}
-
-export default function Header({ user, name, live, online }) {
+export default function Header({ user, name }) {
   return (
     <header className="header">
-      <h1>Live-Pinnwand</h1>
+      <h1>Pinnwand</h1>
       <dl className="facts">
         <Fact label="Projekt">{projectId}</Fact>
         <Fact label="Nutzer">{name}</Fact>
         <Fact label="Postgres-Rolle">
           <code>{user ? 'authenticated' : 'anon'}</code>
         </Fact>
-        <Fact label="Realtime">
-          <span className={`state state-${live}`}>{LIVE_TEXT[live]}</span>
-        </Fact>
-        <Fact label="Online">{user ? online.join(', ') || '…' : 'Erst nach der Anmeldung'}</Fact>
       </dl>
     </header>
   )

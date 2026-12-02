@@ -1,13 +1,14 @@
-// MODUL 7: Edge Function "bot-antwort"
+// MODUL 6: Edge Function "bot-antwort"
 // Diese Function ruft nicht der Browser auf, sondern die Datenbank (über einen Database Webhook).
 // Im Dashboard muss die Function genau so heißen: bot-antwort
 
 import { withSupabase } from 'npm:@supabase/server@1'
 
-// Aufgabe 7a: Ergänzt eine eigene Regel. Die Antwort darf höchstens 280 Zeichen lang sein.
+// Aufgabe 6a: Ergänzt eine eigene Regel. Die Antwort darf höchstens 280 Zeichen lang sein.
 // text ist schon komplett kleingeschrieben.
 function createReply(text) {
   if (text.includes('kaffee')) return 'Kaffee ist immer eine gute Idee!'
+  if (text.includes('pizza')) return 'Für mich bitte mit extra Käse!'
   return 'Ich habe deine Nachricht gelesen. Beep boop!'
 }
 

@@ -1,4 +1,4 @@
-// MODUL 6: Edge Function "bot-auftrag"
+// MODUL 5: Edge Function "bot-auftrag"
 // Die App schickt einen Text. Die Function prüft ihn und legt erst dann eine Notiz an.
 // Im Dashboard muss die Function genau so heißen: bot-auftrag
 
@@ -14,13 +14,15 @@ export default {
       return reject('Der Text muss 3 bis 100 Zeichen lang sein.')
     }
 
-    // Aufgabe 6a: Lehnt Texte ab, in denen "http" vorkommt.
-    // Bausteine: content.toLowerCase().includes('http')   und   return reject('Links sind nicht erlaubt.')
+    // Aufgabe 5a: Links ablehnen. Entkommentiert die nächste Zeile.
+    if (content.toLowerCase().includes('http')) return reject('Links sind nicht erlaubt.')
 
-    // Aufgabe 6c (erst nach dem ersten Test): Ersetzt ctx.supabaseAdmin durch ctx.supabase.
-    //   ctx.supabaseAdmin = Secret Key, umgeht RLS. Die Notiz gehört niemandem.
-    //   ctx.supabase      = Rechte des Nutzers, RLS gilt. Die Notiz gehört dem Nutzer.
-    const db = ctx.supabaseAdmin
+    // supabaseAdmin = Secret Key, umgeht RLS. Die Notiz gehört niemandem.
+    let db = ctx.supabaseAdmin
+
+    // Aufgabe 5c (erst nach dem ersten Test): Entkommentiert die nächste Zeile.
+    // supabase = Rechte des Nutzers, RLS gilt. Die Notiz gehört dem Nutzer.
+    db = ctx.supabase
 
     const { error } = await db.from('notes').insert({ content, color: 'blue', author_name: 'Pinnwand-Bot' })
 

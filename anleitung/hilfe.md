@@ -19,7 +19,7 @@ Führt zuerst `npm run check` aus. Das findet die meisten Fehler.
 
 | Meldung | Bedeutung und Lösung |
 | --- | --- |
-| `Aufgabe … ist noch offen` | Hier steht noch `todo(...)`. Durch euren Code ersetzen. |
+| `Aufgabe … ist noch offen` | Die Lösung über `todo(...)` ist noch auskommentiert. |
 | `Die Funktion gibt nichts zurück` | Vor dem Aufruf fehlt `return`. |
 | `PGRST205 … Could not find the table` | Die Tabelle fehlt. `sql/1_datenbank.sql` ausführen. Kommt die Meldung weiter, kurz warten und neu laden. |
 | `42501 … permission denied for table` | Der Rolle fehlt der `GRANT`. Nach Modul 3 ist das **ohne Anmeldung** richtig. |
@@ -28,7 +28,6 @@ Führt zuerst `npm run check` aus. Das findet die meisten Fehler.
 | `DELETE` oder `UPDATE` betrifft 0 Zeilen | Eine Regel schützt die Zeile, oder sie wurde schon gelöscht. |
 | `relation "notes" already exists` (im SQL Editor) | Das Skript lief schon einmal. Einfach weitermachen. |
 | `policy … already exists` (im SQL Editor) | Die Regel gibt es schon. Im Dashboard bei den Policies prüfen. Falsche Regeln dort löschen und das Skript neu ausführen. |
-| `syntax error at or near "??"` (im SQL Editor) | In `3c_aufgabe.sql` stehen noch `???`. |
 
 ## Anmeldung
 
@@ -40,18 +39,15 @@ Führt zuerst `npm run check` aus. Das findet die meisten Fehler.
 | `Email address … is invalid` | Eine andere Adresse verwenden, nicht `example.com` oder `test.com`. |
 | `User already registered` | Unter **Anmelden** mit dem vorhandenen Konto anmelden. |
 
-## Realtime und Bilder (Bonus)
+## Bilder (Bonus)
 
 | Problem | Lösung |
 | --- | --- |
-| Oben steht „Nicht verbunden“ | Mit `npm run check` den WebSocket prüfen. Firewalls und Proxys blockieren ihn manchmal. |
-| „Verbunden“, aber nichts kommt an | `sql/4_realtime.sql` ausführen. Dann in **beiden** Fenstern anmelden und neu laden. |
-| `cannot add postgres_changes callbacks …` | Am Ende von Aufgabe 4 fehlt `return () => supabase.removeChannel(channel)`. Ergänzen und die Seite neu laden. |
 | `Bucket not found` | `sql/bonus_storage.sql` ausführen. |
 | Der Upload wird wegen RLS abgelehnt | Der Pfad muss mit der eigenen Nutzer-ID beginnen: `` `${userId}/…` `` |
 | Die Datei ist zu groß oder hat den falschen Typ | Erlaubt sind PNG, JPEG, WebP und GIF bis 2 MB. |
 
-## Edge Functions (Module 5 bis 7)
+## Edge Functions (Module 4 bis 6)
 
 Schaut bei Problemen zuerst ins Protokoll der App, dann im Dashboard in die **Logs** der Function.
 
@@ -60,15 +56,15 @@ Schaut bei Problemen zuerst ins Protokoll der App, dann im Dashboard in die **Lo
 | `404 … Requested function was not found` | Die Function ist noch nicht veröffentlicht oder heißt anders. Die Namen müssen genau stimmen: `pinnwand-bot`, `bot-auftrag` und `bot-antwort`. Ist ein Name falsch, legt die Function am besten neu an. |
 | `Failed to send a request to the Edge Function` | Der Browser hat keine lesbare Antwort bekommen. Prüft Name, Veröffentlichung und Netzwerk. Im Code muss `withSupabase` stehen, denn es kümmert sich auch um CORS. |
 | `400 · Der Text muss …` oder `400 · Links …` | Das ist richtig: Die Function hat euren Text geprüft und abgelehnt. |
-| `500 · 42501 · permission denied` | Der `GRANT` fehlt noch. `sql/5_edge_function.sql` ausführen. |
+| `500 · 42501 · permission denied` | Der `GRANT` fehlt noch. `sql/4_edge_function.sql` ausführen. |
 | `500 · 42501 … row-level security` | Mit `ctx.supabase` gelten die Regeln aus Modul 3. Prüft, ob es sie alle gibt. |
 | `500 · 23514 …` | Euer eigener Spruch ist leer oder länger als 280 Zeichen. Ändern und die Function neu veröffentlichen. |
 | `401 …` | Ohne Anmeldung ist das richtig. Seid ihr angemeldet, meldet euch einmal ab und wieder an. |
 | Ein anderer Fehler mit `500` oder `503` | Schaut in die Logs. Oft fehlt beim Kopieren ein Teil des Codes, ein Komma oder eine Klammer. |
 | Eine Änderung wirkt nicht | Speichern reicht nicht: Den neuen Code im Dashboard einfügen und auf **Deploy updates** klicken. |
-| Auch nach 6c steht dort „gehört niemandem“ | Die Function wurde nicht neu veröffentlicht, oder ihr seht noch eine alte Notiz. Schickt einen neuen Text. |
+| Auch nach 5c steht dort „gehört niemandem“ | Die Function wurde nicht neu veröffentlicht, oder ihr seht noch eine alte Notiz. Schickt einen neuen Text. |
 
-## Der Bot antwortet nicht auf @bot (Modul 7)
+## Der Bot antwortet nicht auf @bot (Modul 6)
 
 Geht diese Punkte der Reihe nach durch:
 
@@ -77,8 +73,8 @@ Geht diese Punkte der Reihe nach durch:
    - **Kein Eintrag:** Prüft beim Webhook Tabelle `notes`, Ereignis **Insert**, Function `bot-antwort` und den Header `apikey` mit dem **Publishable Key**. Wartet auch kurz, denn Logs erscheinen manchmal verzögert.
    - **„WEBHOOK_SECRET ist nicht eingetragen“:** Das Secret fehlt unter **Edge Functions → Secrets**, oder der Name ist falsch geschrieben.
    - **„Falsches Webhook-Secret“:** Der Wert im Header `x-webhook-secret` muss genau gleich sein, auch ohne Leerzeichen am Anfang oder Ende.
-   - **„permission denied“:** `sql/5_edge_function.sql` ausführen.
-   - **„Antwort auf Notiz …“:** Die Antwort ist gespeichert. Klickt auf **Neu laden**. Erscheint sie erst dann, fehlt noch `sql/4_realtime.sql`, oder Realtime ist nicht verbunden.
+   - **„permission denied“:** `sql/4_edge_function.sql` ausführen.
+   - **„Antwort auf Notiz …“:** Die Antwort ist gespeichert. Klickt auf **Neu laden**.
 3. **Immer noch nichts?** In der Tabelle `net._http_response` steht, was beim Aufruf passiert ist. Führt im SQL Editor aus:
 
    ```sql
@@ -89,5 +85,4 @@ Geht diese Punkte der Reihe nach durch:
 
 ## Neu anfangen
 
-- **Code:** `npm run loesung -- alle` setzt alle Lösungen ein, auch den Bonus und den Servercode von Modul 6. Euer Stand wird vorher gesichert.
 - **Datenbank:** Erst [`sql/zuruecksetzen.sql`](../sql/zuruecksetzen.sql) ausführen, dann [`sql/komplett.sql`](../sql/komplett.sql). Dabei werden **alle Notizen gelöscht**. `komplett.sql` enthält auch die Lösungen und schaltet RLS gleich ein. Die Edge Functions und das `WEBHOOK_SECRET` bleiben bestehen. **Den Webhook müsst ihr neu anlegen**, denn er wird mit der Tabelle gelöscht. Prüft vorher in der Liste, ob noch ein alter Eintrag da ist, und löscht ihn.

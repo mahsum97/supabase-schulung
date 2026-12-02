@@ -1,8 +1,6 @@
--- ALLES AUF EINMAL
--- Für alle, die in der Schulung nicht mehr mitkommen.
--- Nur in einem frischen Projekt ausführen (sonst vorher zuruecksetzen.sql).
--- Falls der Editor wegen fehlendem RLS warnt: OHNE automatischen Zusatz ausführen. RLS wird unten eingeschaltet.
--- Die Edge Functions, das Secret und den Webhook legt ihr im Dashboard an (siehe anleitung/module.md).
+-- ALLES AUF EINMAL (nur in einem frischen Projekt, sonst vorher zuruecksetzen.sql)
+-- Bei einer Warnung wegen RLS unverändert ausführen: RLS wird unten eingeschaltet.
+-- Functions, Secret und Webhook legt ihr im Dashboard an (siehe anleitung/module.md).
 
 -- MODUL 1: Tabelle für die Pinnwand
 -- Komplett in den SQL-Editor kopieren und ausführen.
@@ -27,7 +25,7 @@ alter table public.notes disable row level security;
 grant select, insert, update, delete on public.notes to anon, authenticated;
 
 insert into public.notes (content, color, author_name) values
-  ('Willkommen auf der Live-Pinnwand!', 'yellow', 'System'),
+  ('Willkommen auf der Pinnwand!', 'yellow', 'System'),
   ('Diese Notiz gehört niemandem. Das wird in Modul 3 wichtig.', 'blue', 'System'),
   ('Supabase ist im Kern eine ganz normale Postgres-Datenbank.', 'green', 'System');
 
@@ -54,8 +52,6 @@ with check ((select auth.uid()) = user_id);
 -- Wer nicht angemeldet ist, braucht gar keinen Zugriff mehr auf die Tabelle.
 revoke all on public.notes from anon;
 
--- MODUL 3c: Lösung
-
 create policy "Nutzer ändern eigene Notizen"
 on public.notes for update
 to authenticated
@@ -67,11 +63,16 @@ on public.notes for delete
 to authenticated
 using ((select auth.uid()) = user_id);
 
--- MODUL 4: Änderungen an notes live verschicken
+alter table public.notes add column is_private boolean not null default false;
 
-alter publication supabase_realtime add table public.notes;
+create policy "Öffentliche und eigene Notizen lesen"
+on public.notes for select
+to authenticated
+using (not is_private or (select auth.uid()) = user_id);
 
--- MODUL 5: Der Server darf Notizen anlegen
+drop policy "Angemeldete lesen alle Notizen" on public.notes;
+
+-- MODUL 4: Der Server darf Notizen anlegen
 -- Der Secret Key arbeitet mit der Rolle service_role. Sie umgeht RLS, braucht aber trotzdem einen GRANT.
 -- Wir erlauben nur das Anlegen, denn mehr brauchen unsere Functions nicht.
 

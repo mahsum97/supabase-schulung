@@ -3,22 +3,20 @@ import { todo } from '../lib/todo'
 
 // MODUL 2: Anmeldung
 // Wer angemeldet ist, erkennt die App schon selbst (siehe src/lib/useUser.js).
-// Ersetzt jeweils die Zeile todo(...) und beginnt mit: return supabase...
+// Entkommentiert jeweils die Lösung. Die Zeile todo(...) kann stehen bleiben.
 
 // 2a) Ein neues Konto anlegen. Der Anzeigename kommt in die Nutzer-Metadaten.
-//     Baustein: supabase.auth.signUp({ email, password, options: { data: { display_name: name } } })
 export async function signUp({ email, password, name }) {
-  todo('2a')
+  //return supabase.auth.signUp({ email, password, options: { data: { display_name: name } } })
 }
 
 // 2b) Mit E-Mail und Passwort anmelden.
-//     Baustein: supabase.auth.signInWithPassword({ email, password })
 export async function signIn({ email, password }) {
-  todo('2b')
+  //return supabase.auth.signInWithPassword({ email, password })
 }
 
 // 2c) Abmelden.
-//     Baustein: supabase.auth.signOut()
 export async function signOut() {
-  todo('2c')
+  //return supabase.auth.signOut()
+
 }

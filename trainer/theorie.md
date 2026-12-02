@@ -135,7 +135,7 @@ Ein **JWT** besteht aus drei Teilen: `Kopf.Inhalt.Signatur`. Im Inhalt stehen zu
 - **„Werden Passwörter lesbar gespeichert?“** Nein, Supabase Auth speichert nur einen Hash.
 - **„Gibt es auch Firmen-Login?“** Ja, es gibt zum Beispiel OAuth-Anbieter und SAML-SSO. Was davon möglich ist, hängt vom Tarif ab.
 
-### Folien 13 bis 16: GRANT und RLS
+### Folien 13 bis 15: GRANT und RLS
 
 **Kernsatz:** `GRANT` öffnet die Tür zur Tabelle. RLS entscheidet bei jeder einzelnen Zeile.
 
@@ -161,7 +161,7 @@ Gehört die Notiz jemand anderem, passt keine Zeile. Es kommt **kein Fehler**, s
 | `delete` | ja | – |
 
 - RLS an, aber **keine Regel**: Alles ist gesperrt, außer für Rollen, die RLS umgehen.
-- Passen **mehrere normale Regeln**, reicht **eine**, die den Zugriff erlaubt. Sie sind mit `ODER` verknüpft. Eine zusätzliche Regel kann den Zugriff also versehentlich **erweitern**.
+- Passen **mehrere normale Regeln**, reicht **eine**, die den Zugriff erlaubt. Sie sind mit `ODER` verknüpft. Eine zusätzliche Regel kann den Zugriff also versehentlich **erweitern**. Das zeigt Beispiel 3d mit den privaten Notizen.
 - Um Zeilen zu ändern oder zu löschen, muss man sie normalerweise auch **lesen** dürfen. Bei `.eq('id', …)` braucht man zum Beispiel auch eine passende `select`-Regel.
 - Ohne Anmeldung liefert `auth.uid()` den Wert `null`. Ein Vergleich damit ist in SQL nie wahr. Deshalb passt keine Regel für eigene Zeilen.
 
@@ -177,28 +177,11 @@ Gehört die Notiz jemand anderem, passt keine Zeile. Es kommt **kein Fehler**, s
 - **„Reicht RLS ohne `GRANT`?“** Nein. Ohne `GRANT` kommt man gar nicht erst an die Tabelle.
 - **„Sollte man Löschknöpfe bei fremden Notizen ausblenden?“** Ja, das ist angenehmer für die Nutzer. Den Schutz übernimmt aber die Datenbank.
 
-### Folie 17: Realtime
-
-**Kernsatz:** Bei HTTP fragt der Browser nach Neuigkeiten. Bei WebSockets bleibt die Verbindung offen, und der Server kann sich selbst melden.
-
-**Erklären:** HTTP ist wie ein Brief: eine Frage, eine Antwort. Ein **WebSocket** ist wie ein Telefonat: Beide Seiten können jederzeit sprechen. Postgres schreibt Änderungen in ein Protokoll, das **WAL** (Write-Ahead Log). Die **Publication** `supabase_realtime` legt fest, für welche Tabellen Realtime Änderungen von dort bekommt. Deshalb führen wir `4_realtime.sql` aus.
-
-| Art | Wofür? | Beispiel |
-| --- | --- | --- |
-| Postgres Changes | Änderungen in der Datenbank | Neue Notiz |
-| Broadcast | Kurze Nachrichten zwischen Nutzern | Mauszeiger, „schreibt gerade …“ |
-| Presence | Gemeinsamer Status | Wer ist online? |
-
-**Typische Fragen:**
-
-- **„Geht bei einem Verbindungsabbruch etwas verloren?“** Verpasste Änderungen werden nicht automatisch nachgeliefert. Deshalb lädt unsere App die Notizen nach dem Verbinden neu. Realtime ersetzt also nicht das normale Laden.
-- **„Funktioniert das auch mit sehr vielen Nutzern?“** Bei Postgres Changes wird jede Änderung für jeden Empfänger geprüft. Für sehr viele Verbindungen empfiehlt Supabase deshalb Broadcast.
-
 ---
 
 ## Teil 3: Schwerpunkt Edge Functions
 
-### Folie 19: Was sind Edge Functions?
+### Folie 16: Was sind Edge Functions?
 
 **Kernsatz:** Edge Functions sind kleine Serverprogramme. Wir schreiben nur den Code, um den Server kümmert sich Supabase.
 
@@ -249,7 +232,7 @@ Wartet die Function auf eine andere API, zählt das **nicht als CPU-Zeit**, aber
 - **„Gehen auch andere Sprachen?“** Gedacht sind sie für TypeScript und JavaScript. WebAssembly wird auch unterstützt, normaler Python- oder Java-Code aber nicht.
 - **„Kann man sie lokal testen?“** Ja, mit der Supabase CLI. Für die lokale Supabase-Umgebung braucht man zusätzlich Docker oder eine kompatible Alternative. Weil das mehr Einrichtung braucht, nutzen wir heute das Dashboard.
 
-### Folie 20: Edge Function aufrufen (Modul 5)
+### Folie 17: Edge Function aufrufen (Modul 4)
 
 **Kernsatz:** Wenn eine Function RLS umgeht, muss sie selbst prüfen, wer sie aufruft.
 
@@ -266,7 +249,7 @@ Wartet die Function auf eine andere API, zählt das **nicht als CPU-Zeit**, aber
 - **„Schützt CORS die Function vor Fremden?“** Nein. CORS wird nur von Browsern beachtet. Mit einem eigenen Skript kann man die Function trotzdem aufrufen. Schutz bietet erst die Anmeldeprüfung.
 - **„Woher kommt der Secret Key?“** Supabase stellt ihn der Function auf dem Server als Umgebungsvariable bereit. Er gehört nicht in den Code.
 
-### Folien 21 und 22: Daten prüfen und Rechte wählen (Modul 6)
+### Folien 18 und 19: Daten prüfen und Rechte wählen (Modul 5)
 
 **Kernsatz:** Traue nie Daten aus dem Browser, und arbeite nur mit den Rechten, die du wirklich brauchst.
 
@@ -295,7 +278,7 @@ Wartet die Function auf eine andere API, zählt das **nicht als CPU-Zeit**, aber
 - **„Wann brauche ich `supabaseAdmin` überhaupt?“** Für Aufgaben, die der Nutzer selbst nicht darf, zum Beispiel Admin-Aufgaben oder das Speichern einer bestätigten Zahlung. Aber erst, nachdem der Code die Berechtigung geprüft hat.
 - **„Warum nicht die genaue Fehlermeldung anzeigen?“** Sie kann Interna verraten, zum Beispiel Namen von Tabellen. Im echten Projekt stehen Details nur in den Logs. Nutzer sehen eine allgemeine Meldung. Passwörter, Tokens und unnötige persönliche Daten gehören auch nicht in die Logs.
 
-### Folien 23 und 24: Webhook, Secret und Endlosschleife (Modul 7)
+### Folien 20 und 21: Webhook, Secret und Endlosschleife (Modul 6)
 
 **Kernsatz:** Bei einem Webhook fragt man nicht ständig nach Neuigkeiten, sondern wird automatisch benachrichtigt.
 
@@ -330,7 +313,7 @@ Wartet die Function auf eine andere API, zählt das **nicht als CPU-Zeit**, aber
 
 ## Teil 4: Einordnung
 
-### Folie 25: Wann passt Supabase?
+### Folie 22: Wann passt Supabase?
 
 **Kernsatz:** Nicht die Technik allein entscheidet, sondern auch Team, Daten und Vorgaben.
 
@@ -344,7 +327,7 @@ Wartet die Function auf eine andere API, zählt das **nicht als CPU-Zeit**, aber
 
 **Wichtig zur Region:** Die Region Frankfurt legt fest, wo die Datenbank liegt. Edge Functions können standardmäßig **auch in anderen Regionen** laufen. Die Wahl der Region allein beantwortet deshalb noch keine Datenschutzfragen. Klärt vor dem Einsatz echter Daten mit den zuständigen Stellen auch die Auftragsverarbeitung, weitere beteiligte Dienstleister und die Logs.
 
-### Folie 26: Kosten und Grenzen
+### Folie 23: Kosten und Grenzen
 
 **Kernsatz:** Der Free-Tarif eignet sich gut zum Lernen. Für den echten Betrieb zählt mehr als nur der Grundpreis.
 
@@ -352,7 +335,7 @@ Wartet die Function auf eine andere API, zählt das **nicht als CPU-Zeit**, aber
 
 **Beispiel für Edge Functions:** Im Pro-Tarif sind 2 Millionen Aufrufe im Monat enthalten. Bei 5 Millionen sind das **3 Millionen mehr**. Bei 2 Dollar je Million kosten sie **6 Dollar** zusätzlich.
 
-### Folie 27: Von der Übung zum echten Projekt
+### Folie 24: Von der Übung zum echten Projekt
 
 **Kernsatz:** In der Schulung klicken wir im Dashboard. Im echten Projekt muss jede Änderung nachvollziehbar und wiederholbar sein.
 
@@ -392,6 +375,6 @@ Sag zum Beispiel: **„Das weiß ich gerade nicht sicher. Ich schreibe es auf un
 
 - **Überblick:** [Architektur](https://supabase.com/docs/guides/getting-started/architecture) · [API-Schlüssel](https://supabase.com/docs/guides/getting-started/api-keys) · [Selbst betreiben](https://supabase.com/docs/guides/self-hosting)
 - **Anmeldung:** [Sitzungen](https://supabase.com/docs/guides/auth/sessions) · [JWT](https://supabase.com/docs/guides/auth/jwts) · [Signaturschlüssel](https://supabase.com/docs/guides/auth/signing-keys)
-- **Datenbank:** [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) · [RLS in Postgres](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) · [Realtime](https://supabase.com/docs/guides/realtime/postgres-changes) · [Backups](https://supabase.com/docs/guides/platform/backups)
+- **Datenbank:** [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) · [RLS in Postgres](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) · [Backups](https://supabase.com/docs/guides/platform/backups)
 - **Edge Functions:** [Überblick](https://supabase.com/docs/guides/functions) · [Aufbau](https://supabase.com/docs/guides/functions/architecture) · [Grenzen](https://supabase.com/docs/guides/functions/limits) · [Absichern](https://supabase.com/docs/guides/functions/auth) · [`verify_jwt`](https://supabase.com/docs/guides/functions/auth-headers) · [Regionen](https://supabase.com/docs/guides/functions/regional-invocation) · [Verschachtelte Aufrufe](https://supabase.com/docs/guides/functions/recursive-functions)
 - **Webhooks und Preise:** [Database Webhooks](https://supabase.com/docs/guides/database/webhooks) · [pg_net](https://supabase.com/docs/guides/database/extensions/pg_net) · [Preise](https://supabase.com/pricing)

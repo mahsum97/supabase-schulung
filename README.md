@@ -1,6 +1,6 @@
-# Supabase-Schulung: Live-Pinnwand
+# Supabase-Schulung: Pinnwand
 
-In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Oberfläche ist fertig. Ihr ergänzt die Aufrufe an Supabase, die Regeln in der Datenbank und den Servercode. **Der Schwerpunkt liegt auf Edge Functions (Module 5 bis 7).**
+In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Oberfläche ist fertig. Ihr ergänzt die Aufrufe an Supabase, die Regeln in der Datenbank und den Servercode. **Der Schwerpunkt liegt auf Edge Functions (Module 4 bis 6).**
 
 | Modul | Thema | Wo arbeitet ihr? |
 | --- | --- | --- |
@@ -8,10 +8,9 @@ In dieser Schulung bauen wir eine kleine Pinnwand mit React und Supabase. Die Ob
 | 1 | Datenbank und API | `sql/1_datenbank.sql`, `src/exercises/1-database.js` |
 | 2 | Anmeldung | Dashboard, `src/exercises/2-auth.js` |
 | 3 | Zugriffsregeln (RLS) | `sql/3a…`, `sql/3b…`, `sql/3c_aufgabe.sql` |
-| 4 | Realtime | `sql/4_realtime.sql`, `src/exercises/4-realtime.js` |
-| **5** | **Edge Function aufrufen** | Dashboard, `supabase/functions/pinnwand-bot/`, `src/exercises/5-call-bot.js`, `sql/5_edge_function.sql` |
-| **6** | **Daten senden und prüfen** | Dashboard, `supabase/functions/bot-auftrag/`, `src/exercises/6-bot-request.js` |
-| **7** | **Automatisch starten (Webhook)** | Dashboard, `supabase/functions/bot-antwort/` |
+| **4** | **Edge Function aufrufen** | Dashboard, `supabase/functions/pinnwand-bot/`, `src/exercises/4-call-bot.js`, `sql/4_edge_function.sql` |
+| **5** | **Daten senden und prüfen** | Dashboard, `supabase/functions/bot-auftrag/`, `src/exercises/5-bot-request.js` |
+| **6** | **Automatisch starten (Webhook)** | Dashboard, `supabase/functions/bot-antwort/` |
 
 ## Voraussetzungen
 
@@ -36,9 +35,8 @@ npm run check
 | Befehl | Was passiert? |
 | --- | --- |
 | `npm run dev` | Startet die App auf http://localhost:5173 |
-| `npm run check` | Prüft Node.js, Zugangsdaten, Verbindung und Realtime |
+| `npm run check` | Prüft Node.js, Zugangsdaten, und Verbindung |
 | `npm run anonym` | Versucht als Fremder, in eurem Projekt zu lesen und zu schreiben |
-| `npm run loesung -- 1` | Setzt die Lösung für Modul 1 ein und sichert vorher euren Stand. Möglich sind auch andere Module, `bonus` und `alle`. |
 
 ## Mehr
 
@@ -51,6 +49,6 @@ npm run check
 ## Sicherheit
 
 - In die App gehört nur der **Publishable Key** (`sb_publishable_…`). Der **Secret Key** (`sb_secret_…`) umgeht alle Regeln und bleibt auf dem Server.
-- Auch das `WEBHOOK_SECRET` aus Modul 7 ist geheim. Es steht nur im Dashboard, nie im Code.
+- Auch das `WEBHOOK_SECRET` aus Modul 6 ist geheim. Es steht nur im Dashboard, nie im Code.
 - `.env.local` wird nicht eingecheckt.
 - In Modul 1 ist die Tabelle **absichtlich ungeschützt**. Verwendet nur ein neues Testprojekt und keine echten Daten.

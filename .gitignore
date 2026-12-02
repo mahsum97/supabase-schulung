@@ -1,6 +1,5 @@
 node_modules
 dist
-meine-versuche
 # Zugangsdaten gehören nie ins Repo
 .env
 .env.*

@@ -1,16 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { changeColor, createNote, deleteNote, loadNotes } from './exercises/1-database'
 import { signIn, signOut, signUp } from './exercises/2-auth'
-import { subscribeToNotes } from './exercises/4-realtime'
-import { callBot } from './exercises/5-call-bot'
-import { sendToBot } from './exercises/6-bot-request'
+import { callBot } from './exercises/4-call-bot'
+import { sendToBot } from './exercises/5-bot-request'
 import { removeImage, uploadImage } from './exercises/bonus-storage'
-import { applyChange } from './lib/applyChange'
-import { trackPresence } from './lib/presence'
 import { configProblem } from './lib/supabase'
-import { TodoError } from './lib/todo'
 import { useLog } from './lib/useLog'
-import { useSubscription } from './lib/useSubscription'
 import { useUser } from './lib/useUser'
 import AuthPanel from './components/AuthPanel'
 import Composer from './components/Composer'
@@ -27,8 +22,6 @@ function Board() {
   const { user, ready } = useUser()
   const { entries, log, run } = useLog()
   const [notes, setNotes] = useState([])
-  const [live, setLive] = useState('waiting')
-  const [online, setOnline] = useState([])
   const [botBusy, setBotBusy] = useState(false)
 
   const userId = user?.id ?? null
@@ -43,41 +36,6 @@ function Board() {
   useEffect(() => {
     if (ready) refresh()
   }, [ready, userId, refresh])
-
-  useSubscription(
-    (isActive) => {
-      if (!ready) return
-      setLive('waiting')
-      try {
-        return subscribeToNotes(
-          (change) => {
-            if (!isActive()) return
-            log('live', `${change.eventType} empfangen`, 'Kam per Realtime aus der Datenbank.')
-            setNotes((current) => applyChange(current, change))
-          },
-          (status, error) => {
-            if (!isActive()) return
-            setLive(status === 'SUBSCRIBED' ? 'on' : 'error')
-            if (status === 'SUBSCRIBED') refresh()
-            else log('error', `Realtime: ${status}`, error?.message ?? 'Die Verbindung wurde unterbrochen.')
-          },
-        )
-      } catch (error) {
-        setLive(error instanceof TodoError ? 'todo' : 'error')
-        if (!(error instanceof TodoError)) log('error', 'Realtime', error.message)
-      }
-    },
-    [ready, userId, refresh, log],
-  )
-
-  useSubscription(
-    (isActive) => {
-      setOnline([])
-      if (!userId) return
-      return trackPresence({ userId, name }, (people) => isActive() && setOnline(people))
-    },
-    [userId, name],
-  )
 
   async function handleCreate({ content, color, file }) {
     let imagePath = null
@@ -134,7 +92,7 @@ function Board() {
 
   return (
     <>
-      <Header user={user} name={name} live={live} online={online} />
+      <Header user={user} name={name} />
       <main className="layout">
         <section className="board" aria-label="Pinnwand">
           <Composer canUpload={Boolean(userId)} onCreate={handleCreate} onSendToBot={handleSendToBot} />
@@ -142,7 +100,7 @@ function Board() {
             <h2>Notizen</h2>
             <div className="board-actions">
               <button type="button" className="quiet" disabled={botBusy} onClick={handleBot}>
-                Bot rufen (Modul 5)
+                Bot rufen (Modul 4)
               </button>
               <button type="button" className="quiet" onClick={refresh}>
                 Neu laden

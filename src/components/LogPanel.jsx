@@ -1,4 +1,4 @@
-const KIND_TEXT = { ok: 'OK', warn: 'Hinweis', error: 'Fehler', todo: 'Offen', live: 'Live' }
+const KIND_TEXT = { ok: 'OK', warn: 'Hinweis', error: 'Fehler', todo: 'Offen' }
 
 export default function LogPanel({ entries }) {
   return (

@@ -10,8 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "check": "node scripts/check.mjs",
-    "anonym": "node scripts/anonym.mjs",
-    "loesung": "node scripts/loesung.mjs"
+    "anonym": "node scripts/anonym.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.2",

@@ -1,14 +1,15 @@
-// MODUL 5: Edge Function "pinnwand-bot"
+// MODUL 4: Edge Function "pinnwand-bot"
 // Dieser Code läuft auf dem Server von Supabase, nicht im Browser.
 // Im Dashboard muss die Function genau so heißen: pinnwand-bot
 
 import { withSupabase } from 'npm:@supabase/server@1'
 
-// Aufgabe 5a: Ergänzt mindestens einen eigenen Spruch (höchstens 280 Zeichen).
+// Aufgabe 4a: Ergänzt mindestens einen eigenen Spruch (höchstens 280 Zeichen).
 const MESSAGES = [
   'Beep boop! Ich komme direkt vom Server.',
   'Schon eine Pause gemacht? Kaffee hilft bei fast jedem Fehler.',
   'Mein Schlüssel ist geheim. Im Browser findet ihr ihn nicht.',
+  //'Das ist mein eigener Spruch!',
 ]
 
 export default {
